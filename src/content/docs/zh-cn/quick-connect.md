@@ -18,4 +18,12 @@ description: 使用快速连接打开远程终端。
 
 ## 保存常用连接
 
-经常访问同一台服务器时，可以为它创建 SSH 书签。使用密钥登录时，请参阅 [SSH 密钥内容与路径](https://github.com/electerm/electerm/wiki/SSH-Key-Content-vs-Key-Path)。有关 RDP、VNC、串口等协议的地址格式，请参阅[快速连接参考](https://github.com/electerm/electerm/wiki/quick-connect)。
+经常访问同一台服务器时可创建[书签](/zh-cn/bookmarks/)。使用密钥时，请选择对应的 [SSH 验证方式](/zh-cn/ssh-auth/)。快速连接也接受其他协议地址，例如 `rdp://pc.example.com:3389` 或 `serial://COM3?baudRate=9600`。
+
+## Wiki 参考
+
+- [快速连接的地址与选项](https://github.com/electerm/electerm/wiki/quick-connect)
+
+## 博客文章
+
+- [Electerm 先存书签再连接：为什么 SSH/Telnet/VNC 都要书签，什么时候用快捷连接](https://electerm.org/blogs/bookmark-quick-connect/cn/)

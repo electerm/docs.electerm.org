@@ -18,3 +18,15 @@ For Linux systems using apt or dnf, follow the instructions for the [Debian pack
 ## Open your first session
 
 Launch Electerm from your applications menu. To work on another machine, [open an SSH session with Quick Connect](/quick-connect/).
+
+## Choose a build and keep it up to date
+
+On Linux, check your CPU with `uname -m` and the installed glibc with `ldd --version`. Match both against the release files, especially on older distributions and LoongArch systems with different ABIs. Windows 7 and older macOS releases have separately labeled builds where available. The platform download page also links to Android, HarmonyOS and iOS editions.
+
+If you installed through a package manager or store, update through that channel. For a standalone installation, use the in-app update notification or install the new package over the existing version. Export a backup before a major-version migration. The AtomGit mirror is another source for project releases when GitHub is slow to reach.
+
+## Blog walkthroughs
+
+- [How to Install and Set Up Electerm on Windows, macOS, Linux, Android and iOS](https://electerm.org/blogs/install-electerm/)
+- [Legacy vs Regular Builds in Electerm - What's Different and How to Choose](https://electerm.org/blogs/legacy-builds-guide/)
+- [Electerm on AtomGit: Fast Download Mirror for Users in China](https://electerm.org/blogs/atomgit-mirror/)

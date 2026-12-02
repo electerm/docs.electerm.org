@@ -18,3 +18,15 @@ description: 选择适合桌面系统的安装包，或通过包管理器安装�
 ## 打开第一个会话
 
 从应用菜单启动 Electerm。要在远程服务器上工作，请参阅[通过快速连接打开 SSH 会话](/zh-cn/quick-connect/)。
+
+## 选择适合系统的构建并更新
+
+在 Linux 用 `uname -m` 检查架构，使用 `ldd --version` 检查 glibc，然后与发行文件匹配。旧发行版和使用不同 ABI 的 LoongArch 系统尤其需要核对。Windows 7 和旧 macOS 有单独标记的兼容包时请选择对应版本。官方下载页也提供 Android、HarmonyOS 和 iOS 入口。
+
+从包管理器或商店安装的版本，通过原渠道更新。独立安装可使用应用内更新提示或重新安装新版。跨主版本迁移前先导出备份。GitHub 访问不畅时，可查阅 AtomGit 镜像的发行说明。
+
+## 博客文章
+
+- [如何在 Windows、macOS、Linux、Android 与 iOS 上安装与配置 Electerm](https://electerm.org/blogs/install-electerm/cn/)
+- [Electerm 常规版与 Legacy 版的区别与选择指南](https://electerm.org/blogs/legacy-builds-guide/cn/)
+- [Electerm 上架 AtomGit：国内高速下载镜像来了](https://electerm.org/blogs/atomgit-mirror/cn/)

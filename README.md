@@ -1,6 +1,18 @@
 # docs.electerm.org
 
-The [Electerm documentation](https://docs.electerm.org/) uses Astro Starlight and Cloudflare Workers Static Assets. The English and Simplified Chinese guides cover installation, SSH connections, and quick commands. The reference pages link to the [Electerm wiki](https://github.com/electerm/electerm/wiki) for detailed topics.
+The [Electerm documentation](https://docs.electerm.org/) uses Astro Starlight and Cloudflare Workers Static Assets. The [English guide](https://docs.electerm.org/overview/) and [Simplified Chinese guide](https://docs.electerm.org/zh-cn/overview/) follow the same task-based navigation.
+
+## Guide coverage
+
+| Reader’s task | Chapters |
+| --- | --- |
+| Get started | App tour, editions, installation and first SSH connection |
+| Connect to a system | Bookmarks and profiles, SSH authentication, hopping and tunneling, desktops, serial and Telnet, CLI and deep links |
+| Work in a session | Terminal input and logging, files and transfers, workspaces and monitoring, quick commands, batch input and triggers |
+| Customize and extend | Appearance, AI, widgets and MCP |
+| Keep data and get help | Sync, migration, troubleshooting and project resources |
+
+The December 2, 2026 coverage review used the **6.0.6** desktop source, **56** wiki pages and **48** blog topics in both languages. Chapters consolidate overlapping material into instructions and link to the original walkthroughs. When a source adds a feature, add or update its task in both languages and link the source in that chapter. Compare against the [app source](https://github.com/electerm/electerm/tree/edf1ac989bfa38969dc31e6cea79d861ade6b406), [wiki history](https://github.com/electerm/electerm/wiki/_history) and [blog source snapshot](https://github.com/electerm/electerm.org/tree/dfa0e27626a6b7f3909d860e090d06f39c13e359/src/blogs).
 
 ## Develop
 

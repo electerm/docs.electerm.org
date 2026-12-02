@@ -1,14 +1,14 @@
 ---
 title: Electerm documentation
-description: Install Electerm, open your first SSH session, and save commands you use often.
+description: Choose a client, connect to a host, transfer files, and configure Electerm for daily work.
 template: splash
 hero:
-  tagline: Get a terminal running, connect to your server, and save the commands you use every day.
+  tagline: From your first SSH login to a workspace of terminals, remote desktops, and files.
   image:
     html: '<img src="https://electerm.org/android-chrome-192x192.png" width="192" height="192" alt="" fetchpriority="high" />'
   actions:
-    - text: Install Electerm
-      link: /install/
+    - text: Start the user guide
+      link: /overview/
     - text: Open an SSH session
       link: /quick-connect/
       variant: secondary
@@ -16,11 +16,49 @@ hero:
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components'
 
-## Using Electerm
+## What do you want to do?
 
 <CardGrid>
-  <LinkCard title="Quick commands" description="Save a command and run it from the terminal footer." href="/quick-commands/" />
-  <LinkCard title="Reference guides" description="Find SSH key settings, bookmark sync, workspaces, and troubleshooting." href="/reference/" />
+  <LinkCard title="Organize my servers" description="Save connections, share profiles and export a project." href="/bookmarks/" />
+  <LinkCard title="Work with remote files" description="Transfer, edit or compare files beside a shell." href="/files/" />
+  <LinkCard title="Open a remote desktop" description="Choose RDP, VNC or a SPICE console." href="/desktops/" />
+  <LinkCard title="Repeat a task" description="Send one command to selected tabs or react to output." href="/automation/" />
 </CardGrid>
 
-[Electerm homepage](https://electerm.org/) · [Release history](https://history.electerm.org/releases/)
+## Browse the user guide
+
+### Start here
+
+- [Find your way around Electerm](/overview/)
+- [Choose desktop, mobile or web](/editions/)
+- [Install Electerm](/install/)
+- [Connect with SSH](/quick-connect/)
+
+### Connect to a system
+
+- [Save, organize and share connections](/bookmarks/)
+- [Sign in with a key, agent or certificate](/ssh-auth/)
+- [Jump hosts, tunnels and graphical SSH apps](/ssh-network/)
+- [Open an RDP, VNC, SPICE or web session](/desktops/)
+- [Use a serial cable or Telnet console](/consoles/)
+- [Launch a connection from a shell or link](/launch/)
+
+### Daily work
+
+- [Read output and control terminal input](/terminal/)
+- [Transfer, compare and edit files](/files/)
+- [Arrange sessions and monitor a host](/workspaces/)
+- [Save a quick command](/quick-commands/)
+- [Send commands to several sessions and react to output](/automation/)
+
+### Customize and extend
+
+- [Customize colors, backgrounds and shortcuts](/appearance/)
+- [Configure AI and use it in a terminal](/ai/)
+- [Install widgets and connect an MCP client](/extensions/)
+
+### Sync, recovery and help
+
+- [Back up bookmarks and sync two devices](/sync/)
+- [Move data, recover after an upgrade and diagnose problems](/recovery/)
+- [Project resources and further reading](/reference/)

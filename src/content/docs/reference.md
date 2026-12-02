@@ -1,24 +1,20 @@
 ---
-title: Reference guides
-description: Find detailed Electerm guides for connections, terminal settings, and data sync.
+title: "Project resources and further reading"
 ---
 
-These guides are maintained in the [Electerm wiki](https://github.com/electerm/electerm/wiki).
+Use the [user guide](/overview/) for day-to-day tasks. Each chapter includes its relevant wiki pages and blog walkthroughs. For a demonstration, browse the [video library](https://electerm.org/videos/). For changes in a particular version, open its entry in the [release archive](https://history.electerm.org/releases/).
 
-## Connections and file transfer
+- **Ask about your setup.** Use [GitHub Discussions](https://github.com/electerm/electerm/discussions) for usage questions. For a reproducible defect, start with the [troubleshooting checklist](/recovery/) and [file an issue](https://github.com/electerm/electerm/issues/new/choose).
+- **Develop or translate.** The [application repository](https://github.com/electerm/electerm) has the build instructions. The wiki includes Windows development notes and contributor credits. Translations live in [electerm-locales](https://github.com/electerm/electerm-locales).
+- **Read the applicable notices.** The project publishes a general privacy notice and separate iOS privacy and license documents. Use the original notices linked below for the current text.
+- **Support the project.** The sponsorship page lists ways to contribute.
 
-- [Use an SSH agent](https://github.com/electerm/electerm/wiki/ssh-agent)
-- [Choose between SSH key content and a key path](https://github.com/electerm/electerm/wiki/SSH-Key-Content-vs-Key-Path)
-- [Transfer files in an RDP session](https://github.com/electerm/electerm/wiki/RDP-File-Transfer)
+## Wiki reference
 
-## Terminal and workspace
-
-- [Manage workspaces](https://github.com/electerm/electerm/wiki/Workspace-Feature)
-- [Configure terminal command suggestions](https://github.com/electerm/electerm/wiki/Terminal-command-suggestions)
-- [Launch Electerm from the command line](https://github.com/electerm/electerm/wiki/Command-line-usage)
-
-## Sync and troubleshooting
-
-- [Configure automatic data sync](https://github.com/electerm/electerm/wiki/Auto-data-Sync)
-- [Sync with WebDAV](https://github.com/electerm/electerm/wiki/WebDAV-sync)
-- [Troubleshoot Electerm](https://github.com/electerm/electerm/wiki/Troubleshoot)
+- [Electerm wiki home](https://github.com/electerm/electerm/wiki/Home)
+- [Development on Windows](https://github.com/electerm/electerm/wiki/Develop-in-windows)
+- [Project contributors](https://github.com/electerm/electerm/wiki/Contributors)
+- [Electerm privacy notice](https://github.com/electerm/electerm/wiki/privacy-notice)
+- [iOS privacy notice](https://github.com/electerm/electerm/wiki/privacy-notice-ios)
+- [iOS end-user license agreement](https://github.com/electerm/electerm/wiki/EULA-iOS)
+- [Sponsor Electerm](https://github.com/electerm/electerm/wiki/Sponsor-electerm)

@@ -10,4 +10,17 @@ description: 创建可重复使用的命令，在当前终端中运行。
 3. 勾选 **Enter**，让终端在输入后执行命令，然后保存。
 4. 打开终端标签页，点击底部的 **Q**，选择**显示目录**。终端会输出当前会话的工作目录。
 
-要修改命令，右键点击该命令并选择**编辑**。录制步骤、分配快捷键和按标签分组的操作见[快速命令指南](https://github.com/electerm/electerm/wiki/quick-commands)。
+## 编排多个步骤
+
+**命令**步骤输入文本并可自动按 Enter；**按键**步骤发送指定按键。**等待文本**会等到出现目标提示或超时；**请求输入**会在运行时询问所需的值。每个步骤的延时在执行该步之前生效。
+
+可用快速命令面板的录制按钮捕获一段操作，停止后检查每一步，再命名保存。录制会捕获输入的内容，包括秘密信息；每次都要询问的值应使用请求输入步骤。可以用标签分组，给高频命令绑定快捷键，或用模板插入日期、时间和剪贴板内容。右键可编辑，也可选择目标终端。
+
+## Wiki 参考
+
+- [快速命令的步骤、录制与分组](https://github.com/electerm/electerm/wiki/quick-commands)
+- [快速命令模板](https://github.com/electerm/electerm/wiki/quick-command-templates)
+
+## 博客文章
+
+- [快速命令：一个按钮，四个步骤](https://electerm.org/blogs/quick-command-steps/cn/)

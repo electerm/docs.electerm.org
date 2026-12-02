@@ -18,4 +18,12 @@ Append the port to the hostname. For a server listening on port 2222, enter `ssh
 
 ## Reuse a connection
 
-Create an SSH bookmark for a server you visit regularly. If you sign in with a key, see [how Electerm stores SSH key content and paths](https://github.com/electerm/electerm/wiki/SSH-Key-Content-vs-Key-Path). The [Quick Connect reference](https://github.com/electerm/electerm/wiki/quick-connect) lists address formats for RDP, VNC, serial, and other protocols.
+Create a [bookmark](/bookmarks/) for a server you visit regularly. For key-based login, choose an [SSH authentication method](/ssh-auth/). Quick Connect also accepts other protocol addresses, such as `rdp://pc.example.com:3389` and `serial://COM3?baudRate=9600`.
+
+## Wiki reference
+
+- [Quick Connect address and option reference](https://github.com/electerm/electerm/wiki/quick-connect)
+
+## Blog walkthroughs
+
+- [Bookmarks First in Electerm: Why SSH/Telnet/VNC Need a Saved Bookmark, and When Quick Connect Is Enough](https://electerm.org/blogs/bookmark-quick-connect/)
