@@ -7,7 +7,7 @@ title: "项目资源和延伸阅读"
 - **讨论使用问题**：可在 [GitHub Discussions](https://github.com/electerm/electerm/discussions) 交流；可复现的故障先按[排查指南](/zh-cn/recovery/)整理资料，再[提交问题](https://github.com/electerm/electerm/issues/new/choose)。
 - **开发与翻译**：[应用仓库](https://github.com/electerm/electerm)提供构建说明，wiki 有 Windows 开发笔记和贡献者名单。翻译位于 [electerm-locales](https://github.com/electerm/electerm-locales)。
 - **查看适用条款**：项目分别提供通用隐私声明、iOS 隐私声明和 iOS 用户许可协议。正式文本见下方原文链接。
-- **支持项目**：赞助页面列出了参与支持的方式。
+- **支持项目**：[赞助商页面](/zh-cn/sponsors/)列出了当前和曾经的赞助商，以及参与支持的方式。
 
 ## Wiki 参考
 

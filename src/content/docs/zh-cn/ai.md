@@ -1,25 +1,48 @@
 ---
-title: "配置 AI 并在终端中使用"
+title: "AI 聊天与智能体"
+description: 提问、生成命令，让智能体在你的终端中执行任务。
 ---
 
-## 连接模型
+Electerm 的 AI 位于会话旁的侧栏面板，有两种模式：**Ask（提问）**用于聊天，**Agent（智能体）**用于由 AI 亲自执行的任务。先配置一次模型（[连接 AI 模型](/zh-cn/ai-setup/)），即可在聊天面板、书签/主题/快速命令编辑器和智能体模式中使用。
 
-1. 打开 AI 设置，选择服务商预设，或填写 API 基础 URL、路径和模型 ID。接口格式按服务端选择：OpenAI Chat Completions、OpenAI Responses 或 Anthropic Messages。
-2. 在凭据栏填入服务商密钥并测试连接。使用 Electerm 托管 AI 时，登录 [Electerm AI](https://ai.electerm.org/)，从个人资料取得密钥，并按服务提供的地址配置。
-3. 打开 AI 侧栏，在终端中选择一小段不含敏感信息的错误输出，请它解释，再对照产生该输出的主机和命令核实。使用远程模型时，提交的文本会发送给服务商。
+> 发送给远程模型的文本会经过互联网传输，可能被服务商记录。除非使用本地或可信模型，否则不要在 AI 提示中输入真实密码、私钥或 API 密钥。
+
+## Ask 模式：终端旁的聊天
+
+打开 AI 面板，保持 **Ask** 模式：
+
+- **生成命令和脚本。** 描述目标和所用 shell，回答以 markdown 呈现。每个代码块都有**复制**和**在终端运行**按钮——运行会发送到你在面板终端选择器中勾选的标签页。
+- **解释输出。** 在终端中选择文本，右键选择 **explain with AI**，或把输出粘贴进聊天。
+- **修复报错。** 粘贴失败的命令和 stderr，得到修正版本。
+- **附加上下文。** 使用回形针按钮或拖放：图片（png/jpg/webp/gif，每条消息最多 5 MB）和文本文件（每条消息最多 100 KB）。
+
+聊天以会话形式保存，可重新加载、重命名或删除。上下文指示器显示会话占模型窗口的比例；开启 **Auto compress**（或点击 **compress**）可在窗口将满时摘要旧对话。停止按钮可取消正在生成的回答。
+
+终端的命令建议下拉中还有 **get AI suggestions** 按钮；建议会在本地缓存以减少 API 调用。
+
+## Agent 模式：会动手的 AI
+
+把面板切换到 **Agent**，描述一个任务。智能体规划步骤、在终端执行命令、读取输出并继续，行动前会请求你的批准。它还能修改设置、创建主题/快速命令/书签、通过 SFTP 传输文件、管理后台任务。批准控制和完整工具列表见[用智能体模式执行任务](/zh-cn/ai-agent/)。
+
+## 用 AI 创建
+
+书签、主题和快速命令编辑器各有 AI 标签：用自然语言描述主机、配色或步骤，检查生成的字段后保存。智能体模式也可以按请求创建这些内容。见[用 AI 创建书签、主题和快速命令](/zh-cn/ai-create/)。
 
 ## 按任务选择功能
 
-- **命令建议和脚本**会生成候选文本，可先审阅再使用。说明使用的 shell 和希望得到的结果。
-- **生成书签或主题**：在相应编辑器的 AI 标签描述主机或配色，检查生成的字段后保存。实际凭据在书签的身份验证表单填写。
-- **智能体模式**可以操作终端。批准前确认当前会话和建议执行的操作。如果聊天正常但无法调用工具，核对接口格式和服务商的工具支持。同名模型在不同提供商上的工具调用表现可能不同。
-- 使用外部助手访问 Electerm 时，可以配置 [MCP 小组件](/zh-cn/extensions/)，选择对它开放的功能。
+| 我想… | 从这里开始 |
+| --- | --- |
+| 使用自己的服务商或免费的 Electerm AI 服务 | [连接 AI 模型](/zh-cn/ai-setup/) |
+| 让 AI 安全地执行多步任务 | [用智能体模式执行任务](/zh-cn/ai-agent/) |
+| 用一段文字生成书签、主题或快速命令 | [用 AI 创建](/zh-cn/ai-create/) |
+| 接入 Claude、Cursor 等外部助手 | [MCP 小组件](/zh-cn/extensions/) |
 
 ## Wiki 参考
 
 - [AI 服务商与模型设置](https://github.com/electerm/electerm/wiki/AI-model-config-guide)
 - [用 AI 生成书签](https://github.com/electerm/electerm/wiki/Create-bookmark-by-AI)
 - [在外部 AI 对话中生成书签的格式](https://github.com/electerm/electerm/wiki/system-prompt-you-can-use-in-any-LLM-chat-to-create-electerm-bookmark-data)
+- [MCP 小组件使用指南](https://github.com/electerm/electerm/wiki/MCP-Widget-Usage-Guide)
 
 ## 博客文章
 

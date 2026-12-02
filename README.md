@@ -6,11 +6,12 @@ The [Electerm documentation](https://docs.electerm.org/) uses Astro Starlight an
 
 | Reader’s task | Chapters |
 | --- | --- |
-| Get started | App tour, editions, installation and first SSH connection |
+| Get started | About Electerm, app tour, editions, installation and first SSH connection |
 | Connect to a system | Bookmarks and profiles, SSH authentication, hopping and tunneling, desktops, serial and Telnet, CLI and deep links |
-| Work in a session | Terminal input and logging, files and transfers, workspaces and monitoring, quick commands, batch input and triggers |
-| Customize and extend | Appearance, AI, widgets and MCP |
-| Keep data and get help | Sync, migration, troubleshooting and project resources |
+| Work in a session | Terminal input and logging, files and transfers, workspaces, monitor bar and info panel, quick commands, batch input and triggers |
+| AI chat and agent | AI overview, model setup, agent mode, AI-created bookmarks, themes and quick commands |
+| Customize and extend | Appearance, widgets and MCP |
+| Keep data and get help | Sync, migration, troubleshooting, project resources and sponsors |
 
 The December 2, 2026 coverage review used the **6.0.6** desktop source, **56** wiki pages and **48** blog topics in both languages. Chapters consolidate overlapping material into instructions and link to the original walkthroughs. When a source adds a feature, add or update its task in both languages and link the source in that chapter. Compare against the [app source](https://github.com/electerm/electerm/tree/edf1ac989bfa38969dc31e6cea79d861ade6b406), [wiki history](https://github.com/electerm/electerm/wiki/_history) and [blog source snapshot](https://github.com/electerm/electerm.org/tree/dfa0e27626a6b7f3909d860e090d06f39c13e359/src/blogs).
 

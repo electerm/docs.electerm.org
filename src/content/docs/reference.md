@@ -7,7 +7,7 @@ Use the [user guide](/overview/) for day-to-day tasks. Each chapter includes its
 - **Ask about your setup.** Use [GitHub Discussions](https://github.com/electerm/electerm/discussions) for usage questions. For a reproducible defect, start with the [troubleshooting checklist](/recovery/) and [file an issue](https://github.com/electerm/electerm/issues/new/choose).
 - **Develop or translate.** The [application repository](https://github.com/electerm/electerm) has the build instructions. The wiki includes Windows development notes and contributor credits. Translations live in [electerm-locales](https://github.com/electerm/electerm-locales).
 - **Read the applicable notices.** The project publishes a general privacy notice and separate iOS privacy and license documents. Use the original notices linked below for the current text.
-- **Support the project.** The sponsorship page lists ways to contribute.
+- **Support the project.** The [sponsors page](/sponsors/) lists current and past sponsors and the ways to contribute.
 
 ## Wiki reference
 

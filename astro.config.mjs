@@ -17,7 +17,7 @@ export default defineConfig({
         {
           label: 'Start here',
           translations: { 'zh-CN': '开始使用' },
-          items: ['overview', 'editions', 'install', 'quick-connect']
+          items: ['about', 'overview', 'editions', 'install', 'quick-connect']
         },
         {
           label: 'Connect to a system',
@@ -27,17 +27,22 @@ export default defineConfig({
         {
           label: 'Daily work',
           translations: { 'zh-CN': '日常操作' },
-          items: ['terminal', 'files', 'workspaces', 'quick-commands', 'automation']
+          items: ['terminal', 'files', 'workspaces', 'monitor', 'quick-commands', 'automation']
+        },
+        {
+          label: 'AI chat and agent',
+          translations: { 'zh-CN': 'AI 聊天与智能体' },
+          items: ['ai', 'ai-setup', 'ai-agent', 'ai-create']
         },
         {
           label: 'Customize and extend',
           translations: { 'zh-CN': '定制与扩展' },
-          items: ['appearance', 'ai', 'extensions']
+          items: ['appearance', 'extensions']
         },
         {
-          label: 'Sync, recovery and help',
-          translations: { 'zh-CN': '同步、恢复与帮助' },
-          items: ['sync', 'recovery', 'reference']
+          label: 'Sync, recovery and project',
+          translations: { 'zh-CN': '同步、恢复与项目' },
+          items: ['sync', 'recovery', 'reference', 'sponsors']
         }
       ],
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/electerm/electerm' }],
