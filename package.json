@@ -1,0 +1,27 @@
+{
+  "name": "docs.electerm.org",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.4.14",
+    "wrangler": "^4.170.0"
+  },
+  "overrides": {
+    "miniflare": {
+      "ws": "8.23.1"
+    }
+  }
+}

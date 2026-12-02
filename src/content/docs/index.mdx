@@ -1,0 +1,26 @@
+---
+title: Electerm documentation
+description: Install Electerm, open your first SSH session, and save commands you use often.
+template: splash
+hero:
+  tagline: Get a terminal running, connect to your server, and save the commands you use every day.
+  image:
+    file: ../../assets/app-icon.png
+  actions:
+    - text: Install Electerm
+      link: /install/
+    - text: Open an SSH session
+      link: /quick-connect/
+      variant: secondary
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components'
+
+## Using Electerm
+
+<CardGrid>
+  <LinkCard title="Quick commands" description="Save a command and run it from the terminal footer." href="/quick-commands/" />
+  <LinkCard title="Reference guides" description="Find SSH key settings, bookmark sync, workspaces, and troubleshooting." href="/reference/" />
+</CardGrid>
+
+[Electerm homepage](https://electerm.org/) · [Release history](https://history.electerm.org/releases/)

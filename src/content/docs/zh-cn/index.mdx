@@ -1,0 +1,26 @@
+---
+title: Electerm 使用文档
+description: 安装 Electerm，建立 SSH 连接，保存常用命令。
+template: splash
+hero:
+  tagline: 从安装客户端开始，连接你的服务器，在终端中一键运行常用命令。
+  image:
+    file: ../../../assets/app-icon.png
+  actions:
+    - text: 安装 Electerm
+      link: /zh-cn/install/
+    - text: 建立 SSH 连接
+      link: /zh-cn/quick-connect/
+      variant: secondary
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components'
+
+## 使用 Electerm
+
+<CardGrid>
+  <LinkCard title="快速命令" description="保存常用命令，从终端底部面板运行。" href="/zh-cn/quick-commands/" />
+  <LinkCard title="参考指南" description="查找 SSH 密钥设置、书签同步、工作区和故障排查文档。" href="/zh-cn/reference/" />
+</CardGrid>
+
+[Electerm 官网](https://electerm.org/) · [历史版本](https://history.electerm.org/releases/)

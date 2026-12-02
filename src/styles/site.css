@@ -1,0 +1,19 @@
+:root {
+  --sl-color-accent-low: #172c4f;
+  --sl-color-accent: #60a5fa;
+  --sl-color-accent-high: #b5d8ff;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #dbeafe;
+  --sl-color-accent: #1d4ed8;
+  --sl-color-accent-high: #173673;
+}
+.site-title img {
+  padding: 0.2rem 0.35rem;
+  border-radius: 0.35rem;
+  background: #fff;
+}
+.hero > img {
+  max-width: 10rem;
+  justify-self: center;
+}
