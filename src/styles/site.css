@@ -8,12 +8,10 @@
   --sl-color-accent: #1d4ed8;
   --sl-color-accent-high: #173673;
 }
-.site-title img {
-  padding: 0.2rem 0.35rem;
-  border-radius: 0.35rem;
-  background: #fff;
-}
-.hero > img {
+.hero > .hero-html {
   max-width: 10rem;
-  justify-self: center;
+}
+.hero-html img {
+  width: 100%;
+  height: auto;
 }

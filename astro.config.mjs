@@ -6,8 +6,8 @@ export default defineConfig({
   integrations: [
     starlight({
       title: { en: 'Docs', 'zh-CN': '文档' },
-      logo: { src: './src/assets/electerm.png', alt: 'electerm' },
-      favicon: '/favicon.ico',
+      components: { SiteTitle: './src/components/SiteTitle.astro' },
+      favicon: 'https://electerm.org/favicon.ico',
       defaultLocale: 'root',
       locales: {
         root: { label: 'English', lang: 'en' },
