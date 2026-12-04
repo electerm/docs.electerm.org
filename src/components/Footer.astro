@@ -1,0 +1,128 @@
+---
+import DefaultFooter from '@astrojs/starlight/components/Footer.astro'
+
+const chinese = Astro.locals.starlightRoute.lang === 'zh-CN'
+---
+
+<DefaultFooter />
+<aside id="docs-ad" aria-label={chinese ? '广告' : 'Advertisement'} data-pagefind-ignore>
+  <div data-ea-publisher="electermorg" data-ea-type="image"></div>
+  <button type="button" aria-label={chinese ? '关闭广告' : 'Close ad'}>×</button>
+</aside>
+
+<script>
+  const ad = document.querySelector<HTMLElement>('#docs-ad')
+  const unit = ad?.querySelector<HTMLElement>('[data-ea-publisher]')
+  const close = ad?.querySelector('button')
+
+  if (ad && unit && close) {
+    const narrow = matchMedia('(width < 480px)')
+    const wide = matchMedia('(min-width: 1420px)')
+    let mode = ''
+    let frame = 0
+    const updateSpacing = () => {
+      const filled = !!unit.querySelector('.ea-content') && unit.getBoundingClientRect().height > 0
+      ad.classList.toggle('has-ad', filled)
+      const space = filled ? Math.ceil(ad.getBoundingClientRect().height) + (wide.matches ? 24 : 0) : 0
+      document.body.style.setProperty('--docs-ad-space', `${space}px`)
+    }
+    const updateMode = () => {
+      const next = narrow.matches ? 'text' : wide.matches ? 'vertical' : 'horizontal'
+      if (next === mode) return
+      mode = next
+      unit.dataset.eaType = mode === 'text' ? 'text' : 'image'
+      unit.classList.toggle('horizontal', mode === 'horizontal')
+      const client = (window as Window & { ethicalads?: { reload?: () => void } }).ethicalads
+      client?.reload?.()
+      updateSpacing()
+    }
+    const scheduleMode = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(updateMode)
+    }
+    const contentObserver = new MutationObserver(updateSpacing)
+    contentObserver.observe(unit, { childList: true, subtree: true })
+    const sizeObserver = new ResizeObserver(updateSpacing)
+    sizeObserver.observe(unit)
+    narrow.addEventListener('change', scheduleMode)
+    wide.addEventListener('change', scheduleMode)
+
+    close.addEventListener('click', () => {
+      cancelAnimationFrame(frame)
+      narrow.removeEventListener('change', scheduleMode)
+      wide.removeEventListener('change', scheduleMode)
+      contentObserver.disconnect()
+      sizeObserver.disconnect()
+      ad.hidden = true
+      document.body.style.removeProperty('--docs-ad-space')
+    })
+
+    updateMode()
+    const loader = document.createElement('script')
+    loader.async = true
+    loader.src = 'https://media.ethicalads.io/media/client/ethicalads.min.js'
+    document.body.append(loader)
+  }
+</script>
+
+<style>
+  :global(body) {
+    padding-bottom: var(--docs-ad-space, 0px);
+  }
+
+  #docs-ad {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 9;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  #docs-ad.has-ad {
+    padding: 0.5rem 2rem 0.5rem 0.75rem;
+    background: var(--sl-color-bg);
+    border-top: 1px solid var(--sl-color-gray-5);
+    pointer-events: auto;
+  }
+
+  #docs-ad[hidden],
+  button {
+    display: none;
+  }
+
+  .has-ad button {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset: 0.125rem 0.125rem auto auto;
+    width: 2rem;
+    height: 2rem;
+    color: var(--sl-color-white);
+    background: var(--sl-color-bg);
+    border: 0;
+    border-radius: 0.25rem;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  @media (min-width: 1420px) {
+    #docs-ad {
+      inset: auto 24px 24px auto;
+      max-width: 300px;
+    }
+
+    #docs-ad.has-ad {
+      padding: 0 1.75rem 0 0;
+      border: 0;
+      border-radius: 0.5rem;
+      box-shadow: var(--sl-shadow-lg);
+    }
+  }
+
+  @media print {
+    #docs-ad {
+      display: none;
+    }
+  }
+</style>

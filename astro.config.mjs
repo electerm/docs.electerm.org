@@ -6,7 +6,23 @@ export default defineConfig({
   integrations: [
     starlight({
       title: { en: 'Docs', 'zh-CN': '文档' },
-      components: { SiteTitle: './src/components/SiteTitle.astro' },
+      components: {
+        SiteTitle: './src/components/SiteTitle.astro',
+        Footer: './src/components/Footer.astro'
+      },
+      head: [
+        {
+          tag: 'script',
+          attrs: { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=G-LCY5SM7M8J' }
+        },
+        {
+          tag: 'script',
+          content: `window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-LCY5SM7M8J');`
+        }
+      ],
       favicon: 'https://electerm.org/favicon.ico',
       defaultLocale: 'root',
       locales: {
@@ -42,7 +58,7 @@ export default defineConfig({
         {
           label: 'Sync, recovery and project',
           translations: { 'zh-CN': '同步、恢复与项目' },
-          items: ['sync', 'recovery', 'reference', 'sponsors']
+          items: ['sync', 'recovery', 'troubleshooting', 'reference', 'sponsors']
         }
       ],
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/electerm/electerm' }],

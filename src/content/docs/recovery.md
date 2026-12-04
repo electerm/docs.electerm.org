@@ -16,6 +16,8 @@ Quit Electerm completely, including the tray process. Copy the **entire data roo
 
 For the historic **1.x → 2.x** migration, look for `*.nedb.bak` in the old user directory. Work on a copy: restore the old `.nedb` filenames there, open the copy with the matching 1.x release, export JSON, then import the export into 2.x. For **2.x → 3.x**, back up before opening the newer release. Version 3 introduced encryption changes; a version 2 binary cannot read the encrypted records written by version 3.
 
+For detailed startup, clean-data and connection checks, see [Troubleshooting](/troubleshooting/).
+
 ## Start with the symptom
 
 | What you see | First check |
