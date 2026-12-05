@@ -7,30 +7,18 @@ description: 正在赞助 Electerm 的公司与项目、曾经的赞助商，以
 
 ## 当前赞助商
 
-标志按 electerm.org 上的赞助层级分组，层级越高，主页和 README 上的标志越大。
-
-### 第一层级
-
-| 赞助商 | |
+| 赞助商 | 标志 |
 | --- | --- |
 | [Atlas Cloud](https://www.atlascloud.ai?ref=PCAEL2&utm_source=github&utm_medium=link&utm_campaign=electerm) | <span role="img" aria-label="Atlas Cloud 标志" style="display:inline-block;width:291px;height:40px;background-image:url(https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/atlas-cloud.png);background-size:103.627% 488.679%;background-position:50% 50%"></span> |
-
-### 第二层级
-
-| 赞助商 | |
-| --- | --- |
-| [胜算云（Shengsuanyun）](https://www.shengsuanyun.com/zh/?from=Electerm) | <span role="img" aria-label="胜算云标志" style="display:inline-block;width:101px;height:34px;background-image:url(https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/shengsuanyun.png);background-size:129.45% 153.846%;background-position:52.747% 50%"></span> |
+| [x6.ai](https://console.x6.ai/register?code=5LRJSi67) | <span role="img" aria-label="x6.ai 标志" style="display:inline-block;width:96px;height:34px;background-image:url(https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/x6-ai.png);background-size:138.158% 155.556%;background-position:50% 50%"></span> |
+| [胜算云（Shengsuanyun）](https://www.shengsuanyun.com/zh/?from=Electerm) | <span role="img" aria-label="胜算云 标志" style="display:inline-block;width:101px;height:34px;background-image:url(https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/shengsuanyun.png);background-size:129.45% 153.846%;background-position:52.747% 50%"></span> |
 | [PackyCode](https://www.packyapi.ai/register?aff=LO2c) | <span role="img" aria-label="PackyCode 标志" style="display:inline-block;width:149px;height:34px;background-image:url(https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/packy-api.png);background-size:132.45% 231.884%;background-position:51.02% 52.747%"></span> |
 | [ApiSmart](https://www.apismart.ai) | <span role="img" aria-label="ApiSmart 标志" style="display:inline-block;width:157px;height:34px;background-image:url(https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/apismart400x400.png);background-size:108.108% 500%;background-position:50% 50.625%"></span> |
 | [ApiMart](https://go.apimart.ai/gh-electerm) | <span role="img" aria-label="ApiMart 标志" style="display:inline-block;width:113px;height:34px;background-image:url(https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/apimart.jpg);background-size:107.312% 118.883%;background-position:81.081% 31.304%"></span> |
-
-### 第三层级
-
-| 赞助商 | |
-| --- | --- |
-| [Infistar](https://www.infistar.cc/register?aff=4R4JT29X&ref_source=link) | <span role="img" aria-label="Infistar 标志" style="display:inline-block;width:109px;height:24px;background-image:url(https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/infistar-wordmark.png);background-size:100% 100%;background-position:0 0"></span> |
+| [Morse](https://trymorse.ai/inference?src=aff-electerm) | <span role="img" aria-label="Morse 标志" style="display:inline-block;width:83px;height:24px;background-image:url(https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/trymorse.png);background-size:100% 100%;background-position:0% 0%"></span> |
+| [Infistar](https://www.infistar.cc/register?aff=4R4JT29X&ref_source=link) | <span role="img" aria-label="Infistar 标志" style="display:inline-block;width:109px;height:24px;background-image:url(https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/infistar-wordmark.png);background-size:100% 100%;background-position:0% 0%"></span> |
 | [DigitalOcean](https://www.digitalocean.com/?refcode=c10bcb28b846&utm_campaign=Referral_Invite&utm_medium=Referral_Program&utm_source=badge) | <span role="img" aria-label="DigitalOcean 标志" style="display:inline-block;width:109px;height:24px;background-image:url(https://web-platforms.sfo2.cdn.digitaloceanspaces.com/WWW/Badge%202.svg);background-size:129.032% 191.176%;background-position:51.111% 51.613%"></span> |
-| [Vercel OSS Program](https://oss-directory.vercel.app) | <span role="img" aria-label="Vercel OSS Program 标志" style="display:inline-block;width:240px;height:24px;background-image:url(https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/vercel-oss-2005.png);background-size:100% 100%;background-position:0 0"></span> |
+| [Vercel OSS Program](https://oss-directory.vercel.app) | <span role="img" aria-label="Vercel OSS Program 标志" style="display:inline-block;width:240px;height:24px;background-image:url(https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/vercel-oss-2005.png);background-size:100% 100%;background-position:0% 0%"></span> |
 
 ## 曾经的赞助商
 
@@ -48,9 +36,10 @@ GitHub Sponsors 层级：
 
 | 层级 | 权益 |
 | --- | --- |
-| $50 / 月 | README 和 electerm.org 上的小标志和链接。 |
-| $135 / 月 | README 和 electerm.org 上的中等标志和链接。 |
-| $400 / 月 | README 和 electerm.org 上的大标志、链接、标语和描述。 |
+| $5 / 月 | 您的 GitHub 个人资料将显示赞助者徽章。 |
+| $50 / 月 | 在 README 和 electerm.org 上展示您的小尺寸标志和链接，并将您的服务加入 electerm AI 预设列表。 |
+| $135 / 月 | 在 README 和 electerm.org 上展示您的中等尺寸标志、简介和链接，并将您的服务永久保留在 electerm AI 预设列表中。 |
+| $400 / 月 | 在 README 和 electerm.org 上展示您的大尺寸标志、简介和链接。您的服务将成为 electerm AI 的默认预设，并永久保留在列表中。electerm 博客将发文介绍您的服务，官网首页首屏也将展示您的赞助徽章。 |
 
 其他支持方式：
 
