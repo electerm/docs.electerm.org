@@ -7,30 +7,18 @@ Sponsors keep Electerm active and growing. This page lists the current sponsors 
 
 ## Current sponsors
 
-Logos are grouped by the tier used on electerm.org; a higher tier shows a larger logo on the homepage and README.
-
-### Tier 1
-
-| Sponsor | |
+| Sponsor | Logo |
 | --- | --- |
 | [Atlas Cloud](https://www.atlascloud.ai?ref=PCAEL2&utm_source=github&utm_medium=link&utm_campaign=electerm) | <span role="img" aria-label="Atlas Cloud logo" style="display:inline-block;width:291px;height:40px;background-image:url(https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/atlas-cloud.png);background-size:103.627% 488.679%;background-position:50% 50%"></span> |
-
-### Tier 2
-
-| Sponsor | |
-| --- | --- |
-| [Shengsuanyun (胜算云)](https://www.shengsuanyun.com/zh/?from=Electerm) | <span role="img" aria-label="Shengsuanyun logo" style="display:inline-block;width:101px;height:34px;background-image:url(https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/shengsuanyun.png);background-size:129.45% 153.846%;background-position:52.747% 50%"></span> |
+| [x6.ai](https://console.x6.ai/register?code=5LRJSi67) | <span role="img" aria-label="x6.ai logo" style="display:inline-block;width:96px;height:34px;background-image:url(https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/x6-ai.png);background-size:138.158% 155.556%;background-position:50% 50%"></span> |
+| [Shengsuanyun (胜算云)](https://www.shengsuanyun.com/zh/?from=Electerm) | <span role="img" aria-label="Shengsuanyun (胜算云) logo" style="display:inline-block;width:101px;height:34px;background-image:url(https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/shengsuanyun.png);background-size:129.45% 153.846%;background-position:52.747% 50%"></span> |
 | [PackyCode](https://www.packyapi.ai/register?aff=LO2c) | <span role="img" aria-label="PackyCode logo" style="display:inline-block;width:149px;height:34px;background-image:url(https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/packy-api.png);background-size:132.45% 231.884%;background-position:51.02% 52.747%"></span> |
 | [ApiSmart](https://www.apismart.ai) | <span role="img" aria-label="ApiSmart logo" style="display:inline-block;width:157px;height:34px;background-image:url(https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/apismart400x400.png);background-size:108.108% 500%;background-position:50% 50.625%"></span> |
 | [ApiMart](https://go.apimart.ai/gh-electerm) | <span role="img" aria-label="ApiMart logo" style="display:inline-block;width:113px;height:34px;background-image:url(https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/apimart.jpg);background-size:107.312% 118.883%;background-position:81.081% 31.304%"></span> |
-
-### Tier 3
-
-| Sponsor | |
-| --- | --- |
-| [Infistar](https://www.infistar.cc/register?aff=4R4JT29X&ref_source=link) | <span role="img" aria-label="Infistar logo" style="display:inline-block;width:109px;height:24px;background-image:url(https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/infistar-wordmark.png);background-size:100% 100%;background-position:0 0"></span> |
+| [Morse](https://trymorse.ai/inference?src=aff-electerm) | <span role="img" aria-label="Morse logo" style="display:inline-block;width:83px;height:24px;background-image:url(https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/trymorse.png);background-size:100% 100%;background-position:0% 0%"></span> |
+| [Infistar](https://www.infistar.cc/register?aff=4R4JT29X&ref_source=link) | <span role="img" aria-label="Infistar logo" style="display:inline-block;width:109px;height:24px;background-image:url(https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/infistar-wordmark.png);background-size:100% 100%;background-position:0% 0%"></span> |
 | [DigitalOcean](https://www.digitalocean.com/?refcode=c10bcb28b846&utm_campaign=Referral_Invite&utm_medium=Referral_Program&utm_source=badge) | <span role="img" aria-label="DigitalOcean logo" style="display:inline-block;width:109px;height:24px;background-image:url(https://web-platforms.sfo2.cdn.digitaloceanspaces.com/WWW/Badge%202.svg);background-size:129.032% 191.176%;background-position:51.111% 51.613%"></span> |
-| [Vercel OSS Program](https://oss-directory.vercel.app) | <span role="img" aria-label="Vercel OSS Program logo" style="display:inline-block;width:240px;height:24px;background-image:url(https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/vercel-oss-2005.png);background-size:100% 100%;background-position:0 0"></span> |
+| [Vercel OSS Program](https://oss-directory.vercel.app) | <span role="img" aria-label="Vercel OSS Program logo" style="display:inline-block;width:240px;height:24px;background-image:url(https://cdn.jsdelivr.net/gh/electerm/electerm-resource@master/static/images/vercel-oss-2005.png);background-size:100% 100%;background-position:0% 0%"></span> |
 
 ## Past sponsors
 
@@ -48,9 +36,10 @@ GitHub Sponsors tiers:
 
 | Tier | What you get |
 | --- | --- |
-| $50 / month | Small logo and link on README and electerm.org. |
-| $135 / month | Medium logo and link on README and electerm.org. |
-| $400 / month | Large logo, link, slogan and description on README and electerm.org. |
+| $5 / month | Your GitHub profile gets a Sponsor badge. |
+| $50 / month | Your small logo and link appear in the README and on electerm.org. Your service joins the electerm AI presets. |
+| $135 / month | Your medium logo, description and link appear in the README and on electerm.org. Your service stays in the electerm AI presets permanently. |
+| $400 / month | Your large logo, description and link appear in the README and on electerm.org. Your service becomes a default electerm AI preset and stays on the list permanently. The electerm blog introduces your service, and the homepage features a “Sponsored by” badge. |
 
 Other ways to give:
 
