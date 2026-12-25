@@ -31,7 +31,10 @@ description: 在保留已有设置的前提下，排查 Electerm 启动、连接
 | --- | --- |
 | Windows 提示本地 30975 端口不可用 | 检查端口是否被其他进程占用或被 Windows 保留。[WinNAT Wiki 记录](https://github.com/electerm/electerm/wiki/In-windows-can-not-access-port-30975-issue)只适用于一种历史案例，不是通用修复。 |
 | SSH 空闲后断开 | 核对 SSH 保活间隔和服务器的空闲策略，参见[终端控制](/zh-cn/terminal/)及 Wiki 的[已知问题](https://github.com/electerm/electerm/wiki/Know-issues)。 |
-| 终端文字乱码 | 检查[连接编码](/zh-cn/terminal/)，用单个书签缩小排查范围。 |
+| 本地终端不可用（`node-pty`） | 点击常驻警告中的下载链接。重新安装前，核对[安装包](/zh-cn/install/)是否适合本机操作系统、CPU 架构和系统库。 |
+| SSH 能用，但 SFTP 面板连接失败 | 可继续使用终端。检查书签是否启用 SFTP，确认服务器允许当前账号使用 SFTP 子系统。如果只限制了 `exec`，仍可[通过 SFTP 下载文件夹](/zh-cn/files/#从受限服务器下载文件夹)。 |
+| 终端文字乱码 | SSH 会话请检查[编码和 ENV:LANG](/zh-cn/terminal/)。串口设备请核对通信参数，尝试切换[串口编码](/zh-cn/consoles/#排查串口乱码)。 |
+| 同步时提示接近或超过上限 | 在其他设备下载前，先查看同步是否成功。2 MiB 上传检查和存储预警的区别见[上传和存储限制](/zh-cn/sync/#检查上传和存储限制)。 |
 | 远程桌面空白 | 检查[远程桌面协议及书签设置](/zh-cn/desktops/)。 |
 | 文件面板跟随到错误目录 | 检查[目录跟随设置](/zh-cn/files/)。 |
 | 找不到已保存的书签 | 写入新数据前先确认数据根目录、用户目录和同步方向，参见[数据恢复](/zh-cn/recovery/)。 |

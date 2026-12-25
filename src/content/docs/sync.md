@@ -22,6 +22,16 @@ Open **Data Sync** on the computer with the settings you want. Export a JSON bac
 
 The optional sync encryption password protects bookmarks and profiles. Keep it separately and use the same value on the receiving device. Other data sets, including quick commands, can contain readable text.
 
+## Check upload and storage limits
+
+For **Electerm Cloud** and **Custom server**, Electerm checks the size of each upload against **2 MiB** (2,048 KiB). The size includes all selected data in the request. Other backends have their own limits.
+
+| Message | What to do |
+| --- | --- |
+| Upload exceeds 80% of the limit but fits within 2 MiB | The upload succeeded. Review the selected data types before the next sync. |
+| Sync data too large | Electerm stopped the upload. Export a backup, deselect data types you can keep local, and retry. Verify the last successful sync time before downloading on another device. |
+| Sync succeeded, stored data near the limit (Electerm Cloud only) | Check the storage usage reported by Electerm Cloud after compression and encryption. Select fewer data types for future uploads. |
+
 ## Wiki reference
 
 - [Automatic sync intervals and direction](https://github.com/electerm/electerm/wiki/Auto-data-Sync)

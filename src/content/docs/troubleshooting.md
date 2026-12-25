@@ -31,7 +31,10 @@ With the default setup, the user data is under `users/default_user` inside the d
 | --- | --- |
 | Windows reports that local port 30975 is unavailable | Check whether another process is using the port or Windows has reserved it. The [WinNAT wiki note](https://github.com/electerm/electerm/wiki/In-windows-can-not-access-port-30975-issue) describes one historical case, not a general fix. |
 | SSH disconnects when idle | Check the SSH keepalive interval and the server's idle policy. See [terminal controls](/terminal/) and the wiki's [known issues](https://github.com/electerm/electerm/wiki/Know-issues). |
-| Terminal text is garbled | Check the [connection encoding](/terminal/) and narrow the problem to one bookmark. |
+| Local terminal unavailable (`node-pty`) | Use the download link in the persistent warning. Check the [build](/install/) against your OS, CPU and system libraries before reinstalling. |
+| SSH works but the SFTP pane fails | Keep working in the shell. Check that SFTP is enabled in the bookmark and that the server allows the SFTP subsystem for this account. If only `exec` is blocked, [folder downloads over SFTP](/files/#download-a-folder-from-a-restricted-server) can still work. |
+| Terminal text is garbled | For SSH, check [encoding and ENV:LANG](/terminal/). For serial devices, check line settings and try a different [serial text encoding](/consoles/#fix-garbled-serial-text). |
+| A sync limit warning appears | Check whether the sync succeeded before downloading elsewhere. See [upload and storage limits](/sync/#check-upload-and-storage-limits) for the 2 MiB upload check and storage warnings. |
 | Remote desktop is blank | Check the [desktop protocol and bookmark settings](/desktops/). |
 | The file pane follows the wrong directory | Check the [directory-follow setting](/files/). |
 | A saved bookmark is missing | Check which data root, user directory, and sync direction you are using before writing new data. See [Data recovery](/recovery/). |

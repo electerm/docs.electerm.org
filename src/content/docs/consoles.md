@@ -9,6 +9,10 @@ title: "Use a serial cable or Telnet console"
 3. Open the sliders in the session toolbar (under **…** on mobile). Inspect CTS/DSR/DCD or change DTR/RTS only as required by the device. Select HEX receive mode for binary output. In hex send mode, `48 69 0D` sends the bytes for “Hi” and carriage return. [The panel section below](#use-the-serial-control-panel) explains every control.
 4. For firmware or file transfer, start the receiving program specified by your device first. A file dropped into a serial terminal can use XMODEM when the receiver supports it.
 
+### Fix garbled serial text
+
+Set **Encoding** in the serial bookmark to the device’s character set (default UTF-8). If the line settings are correct but text is still garbled, try another encoding from the footer or the toolbar’s serial control panel. The change affects text you send and receive in this session. Save the working encoding in the bookmark for future connections. Use HEX view to inspect the original bytes.
+
 ## Use the serial control panel
 
 The sliders icon in the session toolbar opens a panel for the open port: its control lines, the view of received data and raw sending. These settings belong to the tab, not to the bookmark.

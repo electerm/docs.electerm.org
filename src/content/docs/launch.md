@@ -2,11 +2,17 @@
 title: "Launch a connection from a shell or link"
 ---
 
-In a packaged desktop build, open **Settings → Common → Install electerm command to PATH** and select **Install**. Open a fresh system shell and run `electerm --help`. If the installer reports **Outdated**, reinstall the launcher after moving the application. **Blocked** means an existing command occupies the destination; inspect that entry before replacing it.
+In a packaged desktop build, open **Settings → General → Advanced → Command · electerm (PATH)** and select **Install**. Open a fresh system shell and run `electerm --help`. If the installer reports **Outdated**, reinstall the launcher after moving the application. **Blocked** means an existing command occupies the destination. Inspect that entry before replacing it.
 
 ## Open an SSH terminal
 
 From the system shell, run `electerm alex@server.example.com:2222` with your own user, host and port. The command opens an Electerm session. Run `electerm --help` to see the flags supported by your installation. For routine logins with several authentication or display settings, save a bookmark.
+
+## Open a folder from Windows Explorer
+
+1. In the packaged Windows app, open **Settings → General → Advanced**. Search for `Windows Explorer` if needed. Click **Install** beside the Electerm context menu control.
+2. Right-click a folder or the empty background inside a folder in Explorer. Choose **Open in Electerm**. The new local terminal starts in that folder.
+3. To remove the command, return to the same setting and click **Uninstall**.
 
 ## Open Electerm from another application
 

@@ -3,7 +3,7 @@ title: "AI chat and agent"
 description: Ask questions, generate commands, and let the agent run tasks in your terminals.
 ---
 
-Electerm's AI lives in a side panel next to your sessions, with two modes: **Ask** for chat and **Agent** for tasks the AI carries out itself. Configure a model once ([Connect an AI model](/ai-setup/)), then use it everywhere: the chat panel, the bookmark, theme and quick-command editors, and agent mode.
+Open the AI panel beside your session. Choose **Ask** for chat or **Agent** to carry out a task. [Connect a model](/ai-setup/) once to use it in both modes and in the bookmark, theme and quick-command editors.
 
 > Text you send to a remote model travels over the internet and may be logged by the provider. Never paste real passwords, private keys or API secrets into AI prompts unless you run a local or trusted model.
 
@@ -22,7 +22,7 @@ The command-suggestions dropdown in a terminal also has a **get AI suggestions**
 
 ## Agent mode: AI that acts
 
-Switch the panel to **Agent** and describe a task. The agent plans steps, runs commands in a terminal, reads the output and continues, asking your permission before acting. It can also change settings, create themes, quick commands and bookmarks, move files over SFTP, and manage background tasks. See [Run tasks with agent mode](/ai-agent/) for the approval controls and the full tool list.
+Switch to **Agent** to run terminal commands, transfer files, edit several bookmarks or manage background tasks. Choose the approval mode before starting. Bookmark deletion still requires confirmation in auto mode. Turn on completion notifications in **Settings → AI → Agent** if you plan to switch applications. See [Run tasks with agent mode](/ai-agent/) for examples, approval rules and tools.
 
 ## Create with AI
 

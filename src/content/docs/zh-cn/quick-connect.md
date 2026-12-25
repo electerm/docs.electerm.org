@@ -20,6 +20,10 @@ description: 使用快速连接打开远程终端。
 
 经常访问同一台服务器时可创建[书签](/zh-cn/bookmarks/)。使用密钥时，请选择对应的 [SSH 验证方式](/zh-cn/ssh-auth/)。快速连接也接受其他协议地址，例如 `rdp://pc.example.com:3389` 或 `serial://COM3?baudRate=9600`。
 
+要在已连接的 SSH 会话中再开一个 shell，右键点击标签页。如果菜单中有**使用当前连接打开新标签页**，选择它即可复用已通过验证的连接，无需再次进行多因素认证。如需在下次登录时使用已存密码，见[保存登录时输入的密码](/zh-cn/ssh-auth/#保存登录时输入的密码)。
+
+快速连接地址不能启用 X11 转发。请在可信的 [SSH 书签](/zh-cn/ssh-network/)中手动开启。
+
 ## Wiki 参考
 
 - [快速连接的地址与选项](https://github.com/electerm/electerm/wiki/quick-connect)

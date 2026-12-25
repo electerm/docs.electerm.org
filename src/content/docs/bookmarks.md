@@ -2,7 +2,9 @@
 title: "Save, organize and share connections"
 ---
 
-In the bookmarks sidebar choose **New**, pick the protocol, and enter the host, port and account. Give the bookmark a title you will recognize in a tab. For SSH, enable SFTP if you want the file browser. Save, open the bookmark and check the hostname before doing any work.
+Click **+** in the bookmarks sidebar to create a bookmark. Pick the protocol at the top of the form, give the connection a recognizable title and enter the host and port. For SSH, open **Authentication** to choose the account and [sign-in method](/ssh-auth/). For file browsing, check that **Advanced → SFTP** is enabled. Save, open the bookmark and check the hostname.
+
+To run a command at each SSH login, open **Authentication → Run script**. See [startup scripts and Expect](/automation/#wait-for-a-prompt-at-ssh-login) for a test that waits for a prompt before replying.
 
 ## Reuse settings across hosts
 
@@ -12,11 +14,19 @@ Under **Settings → Profiles**, create a profile for common authentication sett
 
 Group hosts by project or environment. The square beside the title opens the icon picker for a bookmark or category. Use a built-in icon for a mark that travels across computers. A local image path requires the image on each machine. The double-click-to-open preference helps when you often select entries in the sidebar or history without opening a connection.
 
+Drag a category onto another category. Drop on the **top third** to put it before the target, the **middle** to nest it inside, or the **bottom third** to put it after. For example, drop *Staging* in the middle of *Project A* to make it a subcategory. The default category must stay at the top level.
+
+To move one bookmark into a category, drop it on the category name. To reorder bookmarks, drop above or below another bookmark.
+
+Use **⋮** at the top of the sidebar to expand or collapse the tree or select several bookmarks to open. On a category’s row, choose **… → Open all bookmarks in this category**. This opens bookmarks in that category and its immediate subcategories. Open deeper levels separately.
+
 ## Export a project or update a saved password
 
 1. In **Settings → Bookmarks**, use the pencil above the tree to enter selection mode. Tick individual rows or a category and check the selected count.
 2. Choose **Export** for a file containing those entries. Selecting a category includes its descendants. For one bookmark, its copy controls offer a connection string or the full JSON record. Check for embedded credentials before sharing either.
 3. After changing a password on the server, open **Settings → Passwords**, edit the old value and review the affected bookmarks before saving. This updates the saved copies in Electerm.
+
+To change one field across a group, see [editing bookmarks with Agent mode](/ai-agent/#edit-or-delete-multiple-bookmarks). Export a backup first.
 
 ## Wiki reference
 

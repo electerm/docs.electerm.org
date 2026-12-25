@@ -15,9 +15,20 @@ Download the package for your operating system and CPU from the [Electerm downlo
 
 For Linux systems using apt or dnf, follow the instructions for the [Debian package repository](https://repos.electerm.org/deb) or the [RPM package repository](https://repos.electerm.org/rpm).
 
+### Install on Fedora with Copr
+
+The [Electerm Copr repository](https://copr.fedorainfracloud.org/coprs/zxdong262/electerm/) is another option on Fedora. Check that the repository lists your Fedora release and CPU architecture, then run these commands.
+
+```sh
+sudo dnf copr enable zxdong262/electerm
+sudo dnf install electerm
+```
+
+Use `sudo dnf upgrade electerm` for updates from Copr.
+
 ## Open your first session
 
-Launch Electerm from your applications menu. To work on another machine, [open an SSH session with Quick Connect](/quick-connect/).
+Launch Electerm from your applications menu. On Windows you can also [open a folder from Explorer](/launch/#open-a-folder-from-windows-explorer). To work on another machine, [open an SSH session with Quick Connect](/quick-connect/).
 
 ## Choose a build and keep it up to date
 

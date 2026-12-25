@@ -13,7 +13,7 @@ description: 用自然语言描述需求，检查生成结果后保存。
 2. 用自然语言描述主机，例如：
 
    ```text
-   SSH 连接到 192.168.0.10，用户名 admin，启用 X11，
+   SSH 连接到 192.168.0.10，用户名 admin，
    将远程 5900 端口转发到本地 5900，起始目录 /home/admin，
    使用 ssh-agent，添加隧道 127.0.0.1:8080 → 10.0.0.5:80。
    ```
@@ -23,9 +23,11 @@ description: 用自然语言描述需求，检查生成结果后保存。
 
 更想用 ChatGPT、Claude 等外部对话？使用[通用系统提示词](https://github.com/electerm/electerm/wiki/system-prompt-you-can-use-in-any-LLM-chat-to-create-electerm-bookmark-data)得到相同的 JSON 格式，或直接用在线[书签生成器](https://ai.electerm.org/bookmark-generator/)，无需安装。
 
+已有书签可以用[智能体模式](/zh-cn/ai-agent/)批量修改某个字段。批准修改前，请核对选中的书签。
+
 ## 生成主题
 
-打开**设置 → 主题**，编辑或新建主题，使用**颜色选择器**和**文本编辑器**旁的 **AI** 标签。描述风格——"solarized 深色配琥珀色点缀、高对比度光标"——生成的配色会进入文本编辑器供检查。
+打开**设置 → UI主题**，编辑或新建主题，使用**颜色选择器**和**文本编辑器**旁的 **AI** 标签。描述风格——"solarized 深色配琥珀色点缀、高对比度光标"——生成的配色会进入文本编辑器供检查。
 
 主题是纯文本 `key=value` 行：UI 颜色如 `main`、`primary`、`error`，终端颜色带 `terminal:` 前缀（前景、背景、光标、选区和 16 个 ANSI 颜色）。用颜色选择器微调后**保存并应用**。**导出**会下载 `.txt` 文件；导入按钮读取同一格式，便于分享主题。内置目录包含 iTerm2 配色方案，[theme.electerm.org](https://theme.electerm.org/) 还提供浏览器内的实时预览和 AI 创建。
 

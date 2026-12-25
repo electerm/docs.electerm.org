@@ -15,9 +15,20 @@ description: 选择适合桌面系统的安装包，或通过包管理器安装�
 
 使用 apt 或 dnf 的 Linux 用户可以按照 [Debian 软件仓库](https://repos.electerm.org/deb)或 [RPM 软件仓库](https://repos.electerm.org/rpm)的说明安装。
 
+### 在 Fedora 上通过 Copr 安装
+
+Fedora 用户也可使用 [Electerm Copr 仓库](https://copr.fedorainfracloud.org/coprs/zxdong262/electerm/)。先确认仓库支持当前 Fedora 版本和 CPU 架构，再运行以下命令。
+
+```sh
+sudo dnf copr enable zxdong262/electerm
+sudo dnf install electerm
+```
+
+以后可运行 `sudo dnf upgrade electerm` 从 Copr 更新。
+
 ## 打开第一个会话
 
-从应用菜单启动 Electerm。要在远程服务器上工作，请参阅[通过快速连接打开 SSH 会话](/zh-cn/quick-connect/)。
+从应用菜单启动 Electerm。Windows 用户还可[在资源管理器中打开文件夹](/zh-cn/launch/#从-windows-资源管理器打开文件夹)。要在远程服务器上工作，请参阅[通过快速连接打开 SSH 会话](/zh-cn/quick-connect/)。
 
 ## 选择适合系统的构建并更新
 

@@ -23,7 +23,9 @@ In separate IPv6 host and port fields, enter the bare address such as `::1`. If 
 
 ## Display a remote X11 application
 
-Start an X server on your workstation, enable X11 forwarding in the SSH bookmark and reconnect to an SSH server that permits X11 forwarding. From the remote shell launch a graphical application installed there. If it cannot open a display, check that the local X server was running before the SSH connection was established.
+Start an X server on your workstation, enable **Advanced → x11** in the SSH bookmark and reconnect to an SSH server that permits X11 forwarding. From the remote shell launch a graphical application installed there. If it cannot open a display, check that the local X server was running before the SSH connection was established.
+
+Quick Connect addresses and deep links cannot turn on X11 forwarding. If you opened a link, review the host and enable forwarding yourself in its saved bookmark before reconnecting.
 
 ## Wiki reference
 

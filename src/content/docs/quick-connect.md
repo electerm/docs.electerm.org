@@ -20,6 +20,10 @@ Append the port to the hostname. For a server listening on port 2222, enter `ssh
 
 Create a [bookmark](/bookmarks/) for a server you visit regularly. For key-based login, choose an [SSH authentication method](/ssh-auth/). Quick Connect also accepts other protocol addresses, such as `rdp://pc.example.com:3389` and `serial://COM3?baudRate=9600`.
 
+For a second shell on a connected SSH tab, right-click the tab and select **New Tab on Same Connection** when available. The new shell shares the authenticated connection, so you can continue without a second MFA challenge. For later logins, see [saving a prompted password](/ssh-auth/#save-a-prompted-password).
+
+Quick Connect links cannot enable X11 forwarding. Configure it directly in a trusted [SSH bookmark](/ssh-network/).
+
 ## Wiki reference
 
 - [Quick Connect address and option reference](https://github.com/electerm/electerm/wiki/quick-connect)

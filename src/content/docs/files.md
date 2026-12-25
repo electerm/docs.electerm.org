@@ -5,10 +5,35 @@ title: "Transfer, compare and edit files"
 ## Upload a file over SSH
 
 1. Open an SSH bookmark with SFTP enabled. Select the SFTP tab or use the two-rectangle **split view** button above the shell to keep both visible.
-2. Use the address bar in each file pane to choose a local source and remote destination. Drag a small file across. Watch the transfer queue and confirm that the destination lists the file with the expected size.
-3. To download, reverse source and destination. For a name conflict, inspect the two files before choosing overwrite or skip. Use the queue to pause, resume or cancel a transfer when the transport offers it.
+2. Choose the source and destination in the two address bars. Drag a small file from the local pane to the remote one. Watch progress in the footer of the active file pane, then check the size at the destination.
+3. To download, drag in the other direction. On desktop, right-click a single remote file and choose **Download to folder…** to pick a different destination. For a name conflict, compare the files before choosing overwrite or skip. Open the transfer queue to pause, resume or cancel when available.
 
-Double-click a small remote text file to edit it. Confirm the remote path before saving and reopen the file to check the change. Use file properties to inspect size, ownership and permissions. For a comparison, select two files with the same extension, right-click and choose **Compare**. Review their attributes, then use the text comparison for readable files. Save frequently visited directories as address bookmarks.
+In **Settings → General → SFTP → Size**, choose **MB** (decimal) or **MiB** (binary). Select **B** to compare exact byte counts. On desktop, **Move deleted local files to Trash** is on by default. **Remote deletions bypass the local Trash.** Check the pane and path before deleting.
+
+## Download a folder from a restricted server
+
+Start a folder download as usual. If the server refuses to run remote commands (`exec`), Electerm can copy the folder over SFTP alone. Both the `tar` and SFTP methods follow symbolic links. Check links first if they point to large directories or files outside the folder you meant to copy.
+
+## Edit remote text or open a binary file
+
+- **Built-in editor.** Double-click a small remote text file. Check its path, save a change and reopen it to verify the result.
+- **External text editor on desktop.** In **Settings → General → SFTP · Text editor**, enter the editor command or executable path and enable **Auto open**. Double-click a small text file. Keep the SFTP session open while you work. Electerm watches the local copy and writes saved changes back to the remote file. Verify the remote content before disconnecting. Turn off **Auto open** to use the built-in editor again.
+- **System app on desktop.** Right-click a trusted remote file, such as a PDF, and choose **Open**. The system viewer gets a temporary local copy. To send edits back, save a copy and upload it explicitly.
+
+Use properties to inspect size, ownership and permissions. Select two files with the same extension and right-click **Compare** to check attributes and, for text files, the content. Save frequent directories as address bookmarks.
+
+## Arrange the terminal and SFTP panes
+
+1. Turn on split view in the SSH toolbar, then open **⋮ → Terminal · Layout**. The filled half of each icon shows where the terminal goes. Choose left, right, top or bottom. **Auto** switches between side-by-side and stacked panes as the tab changes shape.
+2. Drag the divider to resize the panes. Select **Hide local files** for more remote space. Clear it to browse your computer again.
+
+New sessions inherit the position, divider size and local pane visibility. Other open tabs keep their layouts. To start with both panes visible, enable **Show terminal and SFTP in split view** in **Settings → Terminal**. To arrange several tabs, use [workspaces](/workspaces/).
+
+## Paste a screenshot into an SSH terminal
+
+Copy an image to the clipboard. In a desktop SSH session with SFTP enabled, press **Alt+V** and wait for a path such as `/tmp/electerm-<id>.png`. Electerm uploads the PNG to the remote host over SFTP and pastes its path into the active terminal. Review the path before pressing Enter.
+
+If the prompt or input changes during upload, Electerm can finish the upload without pasting. Check the warning for the remote path. The server needs working SFTP and a writable `/tmp` directory.
 
 ## Keep SFTP in the shell’s working directory
 
@@ -20,6 +45,8 @@ For a file-only server, create an **FTP** bookmark with its host, account and po
 
 Drop a local file onto an SSH terminal to choose **trz** or **rz** when the matching receiver is installed remotely. **Paste path** writes the quoted path into the command line. To receive a file from a remote shell, use its corresponding `tsz` or `sz` sender. A local terminal accepts dropped paths. For two remote locations, check both session names and destination directories before starting a transfer.
 
+In **Settings → Terminal**, choose a **sz / tsz download folder** to receive files there across sessions on this device. Clear the field to choose a location each time. This setting applies to terminal transfers. The SFTP pane has its own destination picker.
+
 Watch the [terminal and SFTP split-view demonstration](https://electerm.org/videos/electerm-terminal-and-sftp-split-view/) to see the two panes in the same tab.
 
 ## Wiki reference
@@ -29,6 +56,7 @@ Watch the [terminal and SFTP split-view demonstration](https://electerm.org/vide
 
 ## Blog walkthroughs
 
+- [Choose where the terminal goes in split view](https://electerm.org/blogs/split-view-layout/)
 - [Terminal + SFTP Split View in Electerm: One Click, Both Panes Together](https://electerm.org/blogs/terminal-sftp-split-view/)
 - [Drag File to Terminal in Electerm: Upload with trz/rz or Just Paste the Path](https://electerm.org/blogs/drag-file-to-terminal/)
 - [SFTP Path Follow Terminal in Electerm: One Location, Two Views](https://electerm.org/blogs/sftp-path-follow-terminal/)

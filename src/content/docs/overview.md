@@ -19,7 +19,15 @@ Electerm opens local shells, remote terminals, graphical desktops and file brows
 3. Open a second tab and arrange both tabs in a [workspace](/workspaces/). Save the layout so you can reconnect to the same set of hosts later.
 4. When a command becomes part of your routine, [save it as a quick command](/quick-commands/). To take your bookmarks to a second computer, [export or sync your data](/sync/).
 
-The sidebar holds saved connections. The toolbar above a session changes with its protocol. The footer gives the current terminal access to history and quick commands. Settings holds configuration that you can reuse across tabs.
+Use **⋮** in the bookmarks sidebar to expand the tree or open several connections. The **Layout** menu at the left of the tab bar arranges sessions. Each session has its own toolbar. The footer gives you access to history and quick commands.
+
+## Find and edit a setting
+
+1. Open **Settings → General** or **Settings → Terminal**. In **Form**, search for `terminalBell` or a label such as `bell`. Results cover both pages and show the section each match belongs to.
+2. Clear the search to use **Jump to section**. When the settings panel shows two columns, drag the divider to make room for long labels.
+3. For a precise edit, open **Terminal → JSON**. Find `"scrollOnEraseInDisplay"`, note its original value and change it to `true` to preserve output on screen clear. **Valid edits apply as you type.** Correct any highlighted error, then return to **Form** and check the switch. To undo the change, restore the original value.
+
+The JSON editor shows editable fields for the current page. Removing a key from the text leaves its saved value unchanged.
 
 For a visual tour, watch the [Electerm usage demo](https://electerm.org/videos/electerm-usage-demo/).
 

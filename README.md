@@ -6,14 +6,16 @@ The [Electerm documentation](https://docs.electerm.org/) uses Astro Starlight an
 
 | Reader’s task | Chapters |
 | --- | --- |
-| Get started | About Electerm, app tour, editions, installation and first SSH connection |
-| Connect to a system | Bookmarks and profiles, SSH authentication, hopping and tunneling, desktops, serial and Telnet, CLI and deep links |
-| Work in a session | Terminal input and logging, files and transfers, workspaces, monitor bar and info panel, quick commands, batch input and triggers |
-| AI chat and agent | AI overview, model setup, agent mode, AI-created bookmarks, themes and quick commands |
-| Customize and extend | Appearance, widgets and MCP |
+| Get started | About Electerm, app tour, settings search and JSON, editions, installation and first SSH connection |
+| Connect to a system | Bookmarks and profiles, SSH authentication and smart cards, hopping and tunneling, desktops, serial and Telnet, CLI, Explorer and deep links |
+| Work in a session | Terminal alerts and logging, SFTP editing and transfers, split views and workspaces, monitoring, quick commands, startup scripts, batch input and triggers |
+| AI chat and agent | Model setup, approvals, batch bookmark changes, completion notifications and AI-created items |
+| Customize and extend | Online themes, appearance, widgets and MCP |
 | Keep data and get help | Sync, migration, troubleshooting, project resources and sponsors |
 
-The December 2, 2026 coverage review used the **6.0.6** desktop source, **56** wiki pages and **48** blog topics in both languages. Chapters consolidate overlapping material into instructions and link to the original walkthroughs. When a source adds a feature, add or update its task in both languages and link the source in that chapter. Compare against the [app source](https://github.com/electerm/electerm/tree/edf1ac989bfa38969dc31e6cea79d861ade6b406), [wiki history](https://github.com/electerm/electerm/wiki/_history) and [blog source snapshot](https://github.com/electerm/electerm.org/tree/dfa0e27626a6b7f3909d860e090d06f39c13e359/src/blogs).
+The December 2026 update covers desktop releases [6.2.8](https://history.electerm.org/releases/v6.2.8/), [6.3.6](https://history.electerm.org/releases/v6.3.6/), [6.5.8](https://history.electerm.org/releases/v6.5.8/), [6.6.6](https://history.electerm.org/releases/v6.6.6/) and [6.8.6](https://history.electerm.org/releases/v6.8.6/) in both languages. It builds on the December 2 review of desktop 6.0.6, 56 wiki pages and 48 blog topics.
+
+When a release adds a feature, update the relevant task in both languages and link the original walkthrough in each chapter. Check behavior and translated labels against the release tag. The latest review used the [6.8.6 app source](https://github.com/electerm/electerm/tree/61a942987bb135e208e591f69fceb4926d9045d6) and [bilingual blog source](https://github.com/electerm/electerm.org/tree/74e124f8bf3ae9280e92f311512c9438c6b4a062/src/blogs). Check [wiki history](https://github.com/electerm/electerm/wiki/_history) for additional guides.
 
 ## Develop
 

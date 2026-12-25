@@ -13,7 +13,7 @@ The bookmark, theme and quick-command editors each have an AI tab. Describe the 
 2. Describe the machine in plain language, for example:
 
    ```text
-   SSH to 192.168.0.10 as admin, enable X11, forward remote port 5900
+   SSH to 192.168.0.10 as admin, forward remote port 5900
    to local 5900, start in /home/admin, use the ssh-agent, and add a
    tunnel 127.0.0.1:8080 → remote 10.0.0.5:80.
    ```
@@ -23,9 +23,11 @@ The bookmark, theme and quick-command editors each have an AI tab. Describe the 
 
 Prefer an external chat such as ChatGPT or Claude? Use the [portable system prompt](https://github.com/electerm/electerm/wiki/system-prompt-you-can-use-in-any-LLM-chat-to-create-electerm-bookmark-data) to get the same JSON schema, or the hosted [bookmark generator](https://ai.electerm.org/bookmark-generator/) — no install needed.
 
+For existing bookmarks, use [Agent mode](/ai-agent/) to edit one field across several entries. Review the selected bookmarks before approving changes.
+
 ## Draft a theme
 
-Open **Settings → Themes**, edit or create a theme, and use the **AI** tab beside **Color picker** and **Text editor**. Describe the look — "solarized dark with amber accents, high-contrast cursor" — and the generated palette lands in the text editor for review.
+Open **Settings → UI Themes**, edit or create a theme, and use the **AI** tab beside **Color picker** and **Text editor**. Describe the look — "solarized dark with amber accents, high-contrast cursor" — and the generated palette lands in the text editor for review.
 
 A theme is plain text `key=value` lines: UI colors such as `main`, `primary` and `error`, plus terminal colors prefixed `terminal:` (foreground, background, cursor, selection and the 16 ANSI colors). Fine-tune with the color picker, then **save and apply**. **Export** downloads a `.txt` file; the import button reads the same format, so themes are easy to share. The built-in catalog includes the iTerm2 color schemes, and [theme.electerm.org](https://theme.electerm.org/) offers live preview and AI creation in the browser.
 

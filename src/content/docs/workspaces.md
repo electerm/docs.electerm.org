@@ -4,12 +4,20 @@ title: "Save and restore workspaces"
 
 ## Save a workspace for a project
 
-1. Open the **Layout** dropdown in the tab bar and choose the pane arrangement.
+1. Open **Layout** at the left of the tab bar. Choose an arrangement and drag the dividers to resize the panes.
 2. Open saved bookmarks in the panes where you want them. A workspace stores references to bookmarks. Save a bookmark first for a temporary connection you want to reopen.
 3. Return to **Layout → Workspaces → Save**, choose **Save as new** and name it. Use **Overwrite** later to update that arrangement.
 4. Finish any running work before loading another workspace: loading closes the current tabs and opens new sessions from the saved references. Shell processes and scrollback are outside the saved layout.
 
 In startup settings, select a workspace to open at launch, or choose individual bookmarks. A selected workspace takes priority, followed by selected bookmarks, then the default-tab preference. Starting Electerm at OS login is a separate setting in your operating system’s login or startup applications.
+
+## Switch tabs or open another shell
+
+- Press **Alt+1** through **Alt+9** to select the first nine tabs in order across panes. Use **Settings → Shortcuts → Tab number (1–9)** to change or disable the numbered shortcut.
+- Right-click a connected SSH tab and choose **New Tab on Same Connection** when offered. You get a separate shell on the authenticated connection without repeating MFA. **Duplicate** starts a separate connection.
+- Under **Settings → General → Double-click tab action**, choose **Duplicate** (default), **Close** or **Turn off**. This preference is independent of double-clicking bookmarks in the sidebar.
+
+To keep a shell and its files together in a single tab, use the [SSH and SFTP split controls](/files/#arrange-the-terminal-and-sftp-panes).
 
 ## Watch a host while you work
 
