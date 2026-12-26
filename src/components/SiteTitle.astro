@@ -10,22 +10,26 @@ const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute
 <style>
   .site-title {
     align-items: center;
-    gap: var(--sl-nav-gap);
-    min-width: 0;
-    font-size: var(--sl-text-h4);
-    font-weight: 600;
-    color: var(--sl-color-text-accent);
+    gap: 0.75rem;
+    color: var(--sl-color-gray-2);
     text-decoration: none;
-    white-space: nowrap;
+    font-weight: 550;
   }
 
   img {
-    height: calc(var(--sl-nav-height) - 2 * var(--sl-nav-pad-y));
-    width: auto;
-    max-width: 100%;
-    object-fit: contain;
-    padding: 0.2rem 0.35rem;
-    border-radius: 0.35rem;
-    background: #fff;
+    width: clamp(6rem, 12vw, 8rem);
+    height: auto;
+    flex-shrink: 0;
+  }
+
+  :global([data-theme='dark']) img { filter: invert(1); }
+
+  span {
+    padding-inline-start: 0.875rem;
+    border-inline-start: 1px solid var(--line);
+    line-height: 1.25;
+  }
+  @media (max-width: 22rem) {
+    span { display: none; }
   }
 </style>

@@ -1,0 +1,206 @@
+---
+const chinese = Astro.locals.starlightRoute.lang === 'zh-CN'
+---
+
+<div class="panorama" aria-hidden="true">
+  <div class="scene">
+    <div class="sun"></div>
+    <div class="clouds"></div>
+    <div class="mountains"></div>
+    <div class="flock">
+      <i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="ripples"></div>
+  </div>
+</div>
+<label class="motion">
+  <input type="checkbox" aria-label={chinese ? '暂停背景动画' : 'Pause background animation'} />
+  <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+    <path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z"/>
+    <path class="play" d="M4 2v12l10-6z"/>
+  </svg>
+</label>
+
+<style>
+  .panorama {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    /* Fade into the page itself so the artwork has no visible bottom edge. */
+    mask-image: var(--fade), var(--side-fade);
+    mask-composite: intersect;
+  }
+
+  :global([data-theme='dark']) .panorama {
+    background: linear-gradient(#152939, #343451 48%, #604059);
+    --fade: linear-gradient(transparent, black 20% 62%, #000b 78%, #0003 91%, transparent 100%);
+    --side-fade: linear-gradient(105deg, transparent 37%, black 67%);
+    opacity: 0.84;
+  }
+
+  :global([data-theme='light']) .panorama {
+    --side-fade: linear-gradient(105deg, transparent 40%, black 59%);
+    --fade: linear-gradient(transparent, black 14% 84%, #000c 89%, #0002 97%, transparent);
+    background: linear-gradient(#c1edfc, #fff5dc 50%, #aeebdf);
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 77%;
+    image-rendering: pixelated;
+    background: radial-gradient(ellipse at 64% 32%, light-dark(#ffcf7e52, #c8827638), transparent 34%);
+  }
+
+  .clouds, .mountains {
+    position: absolute;
+    inset: 0 0 -1px;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+  }
+
+  .mountains {
+    background-image: url('/valley/night.png');
+  }
+
+  :global([data-theme='dark']) .scene::before {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    top: 6%;
+    left: 60%;
+    color: #fff4d7ba;
+    box-shadow: -15vw 1rem, -8vw 2rem, -3vw 4rem, 2vw 0, 6vw 1rem,
+      12vw 3rem, 15vw 1.5rem, 17vw 2rem, 21vw 0, 26vw 3rem;
+  }
+
+  :global([data-theme='light']) .mountains {
+    background-image: url('/valley/day.png');
+  }
+
+  /* Align the sun with the reflection in both landscape images. */
+  .sun {
+    position: absolute;
+    /* Pixel motif adapted from https://electerm.org/android-chrome-192x192.png */
+    top: 32%;
+    left: 64%;
+    width: min(13.4%, 10rem);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    background: url('/valley/sun.png') center / contain;
+  }
+
+  :global([data-theme='dark']) .sun {
+    filter: hue-rotate(-16deg) brightness(0.85);
+  }
+
+  .clouds {
+    background-image: url('/valley/clouds.png');
+    opacity: 0.21;
+    animation: drift 20s ease-in-out infinite alternate;
+  }
+
+  :global([data-theme='light']) .clouds { opacity: 0.74; }
+
+  .flock {
+    position: absolute;
+    top: 17%;
+    left: 47%;
+    color: light-dark(#254d57, #09172d);
+    font-size: clamp(1.5px, 0.17vw, 3px);
+    animation: soar 16s ease-in-out infinite alternate;
+  }
+
+  i {
+    position: absolute;
+    width: 1em;
+    height: 1em;
+    background: currentColor;
+    box-shadow: 1em 0, 2em 1em, 3em 2em, 4em 1em, 5em 0, 6em 0;
+    animation: wings 1.35s steps(3) infinite alternate;
+  }
+
+  i:nth-child(2) { left: -14em; top: 7em; animation-delay: -1s; }
+  i:nth-child(3) { left: 12em; top: 5em; animation-delay: -2s; }
+  i:nth-child(4) { left: -25em; top: 5em; font-size: 0.7em; }
+  i:nth-child(5) { left: 29em; top: 11em; font-size: 0.7em; animation-delay: -1.4s; }
+
+  .ripples, .ripples::before {
+    position: absolute;
+    top: 76%;
+    left: 63%;
+    width: 2%;
+    height: 2px;
+    background: #fffad2;
+    box-shadow: 0.5rem 0.8rem #fffad2, -1rem 1.3rem #ffeda6, 1rem 2rem #fff9ce;
+    animation: glint 3s steps(6) infinite alternate;
+  }
+
+  .ripples::before {
+    content: '';
+    width: 60%;
+    top: 1.8rem;
+    animation-delay: -1.5s;
+  }
+
+  @keyframes drift { from { translate: -5% 0; } to { translate: 6% 0; } }
+  @keyframes soar { from { translate: -3vw 1rem; } to { translate: 3vw -1rem; } }
+  @keyframes wings { to { transform: scaleY(-1); } }
+  @keyframes glint { from { opacity: 0.15; scale: 0.4 1; } to { opacity: 1; scale: 1.3 1; } }
+
+  .motion {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--sl-color-bg);
+    color: var(--sl-color-gray-2);
+    cursor: pointer;
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
+  .motion:focus-within { outline: 2px solid var(--sl-color-accent); outline-offset: 3px; }
+  .motion:hover { border-color: var(--sl-color-accent); color: var(--sl-color-accent); }
+  input:checked + svg .pause, input:not(:checked) + svg .play { display: none; }
+
+  .panorama:has(+ .motion input:checked) *,
+  .panorama:has(+ .motion input:checked) *::before {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce), print {
+    .panorama *, .panorama *::before { animation: none; }
+    .motion { display: none; }
+  }
+
+  @media (max-width: 49.99rem) {
+    .panorama {
+      top: auto;
+      height: clamp(13rem, 48vw, 18rem);
+      mask-image: var(--fade);
+    }
+
+    .scene {
+      width: max(125%, 34rem);
+      left: 50%;
+      transform: translateX(-60%);
+    }
+
+    .motion { bottom: 0.75rem; right: 0.75rem; }
+  }
+</style>
