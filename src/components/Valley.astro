@@ -28,12 +28,17 @@ const chinese = Astro.locals.starlightRoute.lang === 'zh-CN'
     z-index: -1;
     overflow: hidden;
     pointer-events: none;
-    background: linear-gradient(#16273f, #655788 50%, #df8783);
-    mask-image: linear-gradient(110deg, transparent 39%, black 64%);
+    background: linear-gradient(#152939, #343451 48%, #604059);
+    /* Fade into the page itself so the artwork has no visible bottom edge. */
+    --fade: linear-gradient(transparent, black 20% 62%, #000b 78%, #0003 91%, transparent 100%);
+    mask-image: var(--fade), linear-gradient(105deg, transparent 37%, black 67%);
+    mask-composite: intersect;
+    opacity: 0.84;
   }
 
   :global([data-theme='light']) .panorama {
-    background: linear-gradient(#bcdfde, #fff3d9 50%, #fff4dc);
+    background: linear-gradient(#b3e3ed, #fff9ec 50%, #c4efe8);
+    opacity: 0.66;
   }
 
   .scene {
@@ -41,7 +46,7 @@ const chinese = Astro.locals.starlightRoute.lang === 'zh-CN'
     inset: 0 0 0 auto;
     width: 77%;
     image-rendering: pixelated;
-    background: radial-gradient(ellipse at 64% 32%, #ffbd7360, transparent 34%);
+    background: radial-gradient(ellipse at 64% 32%, light-dark(#ffbd7359, #c8827638), transparent 34%);
   }
 
   .clouds, .mountains {
@@ -69,6 +74,7 @@ const chinese = Astro.locals.starlightRoute.lang === 'zh-CN'
 
   :global([data-theme='light']) .mountains {
     background-image: url('/valley/day.png');
+    opacity: 0.72;
   }
 
   /* Align the sun with the reflection in both landscape images. */
@@ -81,6 +87,10 @@ const chinese = Astro.locals.starlightRoute.lang === 'zh-CN'
     aspect-ratio: 1;
     transform: translate(-50%, -50%);
     background: url('/valley/sun.png') center / contain;
+  }
+
+  :global([data-theme='dark']) .sun {
+    filter: hue-rotate(-16deg) brightness(0.85);
   }
 
   .clouds {
@@ -145,10 +155,10 @@ const chinese = Astro.locals.starlightRoute.lang === 'zh-CN'
     place-items: center;
     width: 2.25rem;
     height: 2.25rem;
-    border: 1px solid #ffffff70;
+    border: 1px solid var(--line);
     border-radius: 50%;
-    background: #062730aa;
-    color: white;
+    background: var(--sl-color-bg);
+    color: var(--sl-color-gray-2);
     cursor: pointer;
   }
 
@@ -160,8 +170,8 @@ const chinese = Astro.locals.starlightRoute.lang === 'zh-CN'
     height: 100%;
   }
 
-  .motion:focus-within { outline: 2px solid white; outline-offset: 3px; }
-  .motion:hover { background: #062730; }
+  .motion:focus-within { outline: 2px solid var(--sl-color-accent); outline-offset: 3px; }
+  .motion:hover { border-color: var(--sl-color-accent); color: var(--sl-color-accent); }
   input:checked + svg .pause, input:not(:checked) + svg .play { display: none; }
 
   .panorama:has(+ .motion input:checked) *,
@@ -178,7 +188,7 @@ const chinese = Astro.locals.starlightRoute.lang === 'zh-CN'
     .panorama {
       top: auto;
       height: clamp(13rem, 48vw, 18rem);
-      mask-image: linear-gradient(transparent, black 28%);
+      mask-image: var(--fade);
     }
 
     .scene {

@@ -17,7 +17,6 @@
   --sl-color-hairline-shade: var(--line);
   --panel: #14212b;
   --line: #2c3c47;
-  --sky: #101e2a;
 }
 
 :root[data-theme='light'] {
@@ -32,7 +31,6 @@
   --sl-color-accent-high: #08584f;
   --panel: #f7faf9;
   --line: #dce5e5;
-  --sky: #f4faf7;
 }
 
 .header .social-icons a {
