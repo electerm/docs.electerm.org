@@ -7,6 +7,7 @@ export default defineConfig({
     starlight({
       title: { en: 'Docs', 'zh-CN': '文档' },
       components: {
+        Hero: './src/components/Hero.astro',
         SiteTitle: './src/components/SiteTitle.astro',
         Footer: './src/components/Footer.astro'
       },

@@ -3,31 +3,33 @@ title: Electerm documentation
 description: Choose a client, connect to a host, transfer files, and configure Electerm for daily work.
 template: splash
 hero:
-  tagline: From your first SSH login to a workspace of terminals, remote desktops, and files.
-  image:
-    html: '<img src="https://electerm.org/android-chrome-192x192.png" width="192" height="192" alt="" fetchpriority="high" />'
+  tagline: Learn how to connect over SSH, transfer files, and manage remote desktops in Electerm.
   actions:
-    - text: Start the user guide
+    - text: Get started
       link: /overview/
-    - text: Open an SSH session
+    - text: Connect with SSH
       link: /quick-connect/
       variant: secondary
 ---
 
-import { CardGrid, LinkCard } from '@astrojs/starlight/components'
+import TaskCard from '../../components/TaskCard.astro'
 
 ## What do you want to do?
 
-<CardGrid>
-  <LinkCard title="Organize my servers" description="Save connections, share profiles and export a project." href="/bookmarks/" />
-  <LinkCard title="Work with remote files" description="Transfer, edit or compare files beside a shell." href="/files/" />
-  <LinkCard title="Let AI do the work" description="Chat, generate commands, and run tasks with the agent." href="/ai/" />
-  <LinkCard title="Open a remote desktop" description="Choose RDP, VNC or a SPICE console." href="/desktops/" />
-  <LinkCard title="Watch a host" description="CPU, memory, disk and network in the monitor bar." href="/monitor/" />
-  <LinkCard title="Repeat a task" description="Send one command to selected tabs or react to output." href="/automation/" />
-</CardGrid>
+<div class="task-grid">
+  <TaskCard icon="servers" title="Organize servers" description="Save connections, reuse profiles, and share bookmarks with your team." href="/bookmarks/" />
+  <TaskCard icon="files" title="Manage remote files" description="Transfer, compare, and edit files alongside your terminal." href="/files/" />
+  <TaskCard icon="ai" title="Use the AI assistant" description="Generate commands and run multi-step tasks with the AI agent." href="/ai/" />
+  <TaskCard icon="desktop" title="Open a remote desktop" description="Connect to a desktop using RDP, VNC, or SPICE." href="/desktops/" />
+  <TaskCard icon="monitor" title="Monitor a host" description="Track CPU, memory, disk, and network usage in real time." href="/monitor/" />
+  <TaskCard icon="automation" title="Automate tasks" description="Run commands across sessions or trigger actions from terminal output." href="/automation/" />
+</div>
 
 ## Browse the user guide
+
+<div class="guide-grid">
+
+<section>
 
 ### Start here
 
@@ -36,6 +38,10 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components'
 - [Choose desktop, mobile or web](/editions/)
 - [Install Electerm](/install/)
 - [Connect with SSH](/quick-connect/)
+
+</section>
+
+<section>
 
 ### Connect to a system
 
@@ -46,6 +52,10 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components'
 - [Use a serial cable or Telnet console](/consoles/)
 - [Launch a connection from a shell or link](/launch/)
 
+</section>
+
+<section>
+
 ### Daily work
 
 - [Read output and control terminal input](/terminal/)
@@ -55,6 +65,10 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components'
 - [Save a quick command](/quick-commands/)
 - [Send commands to several sessions and react to output](/automation/)
 
+</section>
+
+<section>
+
 ### AI chat and agent
 
 - [AI chat and agent overview](/ai/)
@@ -62,10 +76,18 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components'
 - [Run tasks with agent mode](/ai-agent/)
 - [Create bookmarks, themes and quick commands with AI](/ai-create/)
 
+</section>
+
+<section>
+
 ### Customize and extend
 
 - [Customize colors, backgrounds and shortcuts](/appearance/)
 - [Install widgets and connect an MCP client](/extensions/)
+
+</section>
+
+<section>
 
 ### Sync, recovery and project
 
@@ -74,3 +96,7 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components'
 - [Troubleshooting](/troubleshooting/)
 - [Project resources and further reading](/reference/)
 - [Sponsors](/sponsors/)
+
+</section>
+
+</div>

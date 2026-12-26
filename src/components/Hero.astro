@@ -1,0 +1,122 @@
+---
+import { Icon } from '@astrojs/starlight/components'
+import '../styles/home.css'
+import Valley from './Valley.astro'
+
+const { lang, entry } = Astro.locals.starlightRoute
+const { tagline, actions } = entry.data.hero!
+---
+
+<div class="masthead">
+  <Valley />
+  <div class="intro">
+    <h1 id="_top" data-page-title>Electerm <span>{lang === 'zh-CN' ? '文档' : 'Docs'}</span></h1>
+    <p>{tagline}</p>
+    <div class="actions">
+      {actions.map(({ link, text, variant }) => (
+        <a href={link} class={variant}>
+          {variant === 'secondary' && (
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="m2 4 5 5-5 5m7 0h7" />
+            </svg>
+          )}
+          {text}
+          {variant !== 'secondary' && <Icon name="right-arrow" size="1.25em" />}
+        </a>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .masthead {
+    position: relative;
+    isolation: isolate;
+    background: var(--sky);
+  }
+
+  .intro {
+    width: var(--home-width);
+    margin-inline: auto;
+    padding-block: clamp(5rem, 6vw, 6rem) clamp(5.5rem, 7vw, 7rem);
+  }
+
+  h1 {
+    color: var(--sl-color-white);
+    font-size: clamp(3rem, 5.5vw, 5rem);
+    letter-spacing: -0.05em;
+    line-height: 1.08;
+    font-weight: 720;
+  }
+
+  span {
+    color: var(--sl-color-text-accent);
+  }
+
+  span::after {
+    content: '';
+    display: inline-block;
+    width: 0.44em;
+    height: 0.09em;
+    background: currentColor;
+    margin-left: 0.06em;
+  }
+
+  p {
+    color: var(--sl-color-gray-2);
+    margin-top: 1.25rem;
+    font-size: clamp(1.0625rem, 1.42vw, 1.25rem);
+    max-width: min(44vw, 29rem);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 2rem;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.7rem 1.25rem;
+    background: var(--sl-color-text-accent);
+    color: var(--sl-color-black);
+    border: 1px solid transparent;
+    border-radius: 0.6rem;
+    font-size: 0.95rem;
+    font-weight: 620;
+    text-decoration: none;
+    box-shadow: 0 2px 4px #072f3010;
+  }
+
+  a.secondary {
+    color: var(--sl-color-white);
+    background: var(--sl-color-bg);
+    border-color: var(--line);
+  }
+
+  a:hover {
+    box-shadow: 0 0 0 3px var(--sl-color-accent-low);
+    border-color: var(--sl-color-text-accent);
+  }
+
+  @media (max-width: 49.99rem) {
+    .intro {
+      text-align: center;
+      padding-block: 3rem clamp(13rem, 48vw, 18rem);
+    }
+
+    h1 { font-size: clamp(2.2rem, 10vw, 3.75rem); }
+    p { margin: 1rem auto 0; max-width: 27rem; font-size: 1rem; }
+    .actions { margin-top: 1.5rem; justify-content: center; gap: 0.5rem; }
+    a { font-size: 0.875rem; gap: 0.4rem; padding-inline: 0.8rem; }
+  }
+  @media (max-width: 22rem) {
+    a { padding-inline: 0.5rem; gap: 0.25rem; font-size: 0.8125rem; }
+  }
+</style>

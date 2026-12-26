@@ -1,0 +1,84 @@
+---
+import { Icon } from '@astrojs/starlight/components'
+
+const icons = {
+  servers: 'M4 3h16v7H4zM4 14h16v7H4zM7 6.5h2M7 17.5h2',
+  files: 'M2 5h7l3 3h10v12H2zM2 10h20',
+  ai: 'M10 5c0 5 3 8 8 8-5 0-8 3-8 8 0-5-3-8-8-8 5 0 8-3 8-8ZM18 2v6m-3-3h6m-2 12v4m-2-2h4',
+  desktop: 'M3 4h18v13H3zM12 17v4m-4 0h8',
+  monitor: 'M2 12h5l3-9 4 18 3-9h5',
+  automation: 'M13 2 4 14h7l-1 8 10-13h-8z'
+}
+
+interface Props {
+  icon: keyof typeof icons
+  title: string
+  description: string
+  href: string
+}
+
+const { icon, title, description, href } = Astro.props
+---
+
+<a {href} class="not-content">
+  <span class:list={['symbol', icon]}>
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d={icons[icon]} />
+    </svg>
+  </span>
+  <Icon name="right-arrow" class="arrow" size="1.25rem" />
+  <strong>{title}</strong>
+  <span>{description}</span>
+</a>
+
+<style>
+  a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: start;
+    align-items: center;
+    padding: clamp(1.125rem, 1.75vw, 1.5rem);
+    border-radius: 0.875rem;
+    border: 1px solid var(--line);
+    background: var(--sl-color-bg);
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    box-shadow: 0 2px 3px #082d3506;
+  }
+
+  a:hover, a:focus-visible {
+    border-color: var(--sl-color-accent);
+    box-shadow: 0 4px 16px #082d3510;
+  }
+
+  .symbol {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.625rem;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--ink) 11%, transparent);
+  }
+
+  .servers { --ink: light-dark(#087f72, #6adcca); }
+  .files { --ink: light-dark(#3667c1, #8fbcff); }
+  .ai { --ink: light-dark(#7b49c1, #c99cff); }
+  .desktop { --ink: light-dark(#bf5922, #ffad77); }
+  .monitor { --ink: light-dark(#057c9d, #80dafa); }
+  .automation { --ink: light-dark(#bc4565, #fa91ad); }
+
+  .arrow { color: var(--sl-color-gray-3); }
+  a:hover .arrow { color: var(--sl-color-text-accent); }
+  strong, span:last-child { grid-column: 1 / -1; }
+
+  strong {
+    color: var(--sl-color-white);
+    font-size: 1.125rem;
+    margin-block: 0.875rem 0.3rem;
+    font-weight: 660;
+    letter-spacing: -0.025em;
+  }
+</style>

@@ -1,0 +1,109 @@
+html[data-has-hero] {
+  --home-width: min(88%, 72rem);
+}
+
+[data-has-hero] .content-panel .sl-container {
+  max-width: none;
+}
+
+[data-has-hero] .content-panel {
+  padding: 0;
+}
+
+[data-has-hero] .sl-markdown-content,
+[data-has-hero] main footer,
+[data-has-hero] header > .header {
+  width: var(--home-width);
+  margin-inline: auto;
+}
+
+[data-has-hero] header.header {
+  padding-inline: 0;
+}
+
+[data-has-hero] .sl-markdown-content {
+  margin-top: clamp(2rem, 3.2vw, 3rem);
+}
+
+[data-has-hero] h2 {
+  font-size: clamp(1.5rem, 2.1vw, 1.875rem);
+  font-weight: 700;
+}
+
+.task-grid, .guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.125rem;
+  margin-top: 1.5rem;
+}
+
+.guide-grid {
+  gap: 2rem;
+}
+
+.task-grid + .level-h2 {
+  margin-top: 3rem;
+  border-top: 1px solid var(--line);
+  padding-top: 2.5rem;
+}
+
+.guide-grid section, .guide-grid li {
+  margin: 0;
+}
+
+.guide-grid h3 {
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  font-weight: 650;
+}
+
+.guide-grid ul {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0;
+  margin-top: 0.875rem;
+  list-style: none;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.guide-grid li a {
+  color: var(--sl-color-gray-2);
+  text-decoration: none;
+}
+
+.guide-grid li a:hover {
+  color: var(--sl-color-text-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 50rem) {
+  [data-has-hero] header > .header {
+    grid-template-columns: 1fr min(28vw, 25rem) 1fr;
+  }
+
+  [data-has-hero] .right-group {
+    justify-self: end;
+  }
+
+  [data-has-hero] button[data-open-modal] {
+    max-width: none;
+  }
+}
+
+@media (min-width: 50rem) and (max-width: 60rem) {
+  [data-has-hero] header > .header { grid-template-columns: auto 1fr auto; }
+}
+
+@media (max-width: 62rem) {
+  html[data-has-hero] { --home-width: 92%; }
+  .task-grid, .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 38rem) {
+  html[data-has-hero] { --home-width: calc(100% - 2.5rem); }
+  .task-grid, .guide-grid { grid-template-columns: 1fr; }
+  .task-grid { gap: 0.875rem; }
+}
