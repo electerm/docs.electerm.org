@@ -28,17 +28,22 @@ const chinese = Astro.locals.starlightRoute.lang === 'zh-CN'
     z-index: -1;
     overflow: hidden;
     pointer-events: none;
-    background: linear-gradient(#152939, #343451 48%, #604059);
     /* Fade into the page itself so the artwork has no visible bottom edge. */
-    --fade: linear-gradient(transparent, black 20% 62%, #000b 78%, #0003 91%, transparent 100%);
-    mask-image: var(--fade), linear-gradient(105deg, transparent 37%, black 67%);
+    mask-image: var(--fade), var(--side-fade);
     mask-composite: intersect;
+  }
+
+  :global([data-theme='dark']) .panorama {
+    background: linear-gradient(#152939, #343451 48%, #604059);
+    --fade: linear-gradient(transparent, black 20% 62%, #000b 78%, #0003 91%, transparent 100%);
+    --side-fade: linear-gradient(105deg, transparent 37%, black 67%);
     opacity: 0.84;
   }
 
   :global([data-theme='light']) .panorama {
-    background: linear-gradient(#b3e3ed, #fff9ec 50%, #c4efe8);
-    opacity: 0.66;
+    --side-fade: linear-gradient(105deg, transparent 40%, black 59%);
+    --fade: linear-gradient(transparent, black 14% 84%, #000c 89%, #0002 97%, transparent);
+    background: linear-gradient(#c1edfc, #fff5dc 50%, #aeebdf);
   }
 
   .scene {
@@ -46,7 +51,7 @@ const chinese = Astro.locals.starlightRoute.lang === 'zh-CN'
     inset: 0 0 0 auto;
     width: 77%;
     image-rendering: pixelated;
-    background: radial-gradient(ellipse at 64% 32%, light-dark(#ffbd7359, #c8827638), transparent 34%);
+    background: radial-gradient(ellipse at 64% 32%, light-dark(#ffcf7e52, #c8827638), transparent 34%);
   }
 
   .clouds, .mountains {
@@ -74,7 +79,6 @@ const chinese = Astro.locals.starlightRoute.lang === 'zh-CN'
 
   :global([data-theme='light']) .mountains {
     background-image: url('/valley/day.png');
-    opacity: 0.72;
   }
 
   /* Align the sun with the reflection in both landscape images. */
