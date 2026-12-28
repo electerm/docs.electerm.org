@@ -9,6 +9,7 @@ Electerm 把本地终端、远程终端、图形桌面和文件管理器放在�
 | 在本机运行命令 | 从新建标签页菜单打开本地终端。在 Unix shell 或 PowerShell 输入 `pwd` 查看当前目录。 |
 | 登录远程服务器 | [快速连接](/zh-cn/quick-connect/)适合临时登录；[书签](/zh-cn/bookmarks/)可以保留连接设置。 |
 | 传输或编辑远程文件 | 在 SSH 会话打开 [SFTP 文件面板](/zh-cn/files/)。只有 FTP 服务的主机使用 FTP 书签。 |
+| 帮同一局域网内的同事排查问题 | 用 [Electerm Remote](/zh-cn/electerm-remote/) 通过临时链接共享和控制桌面。 |
 | 操作远程桌面或虚拟机 | 按服务器提供的协议选择 [RDP、VNC 或 SPICE](/zh-cn/desktops/)。 |
 | 连接交换机或开发板 | 建立[串口或 Telnet 书签](/zh-cn/consoles/)，按设备要求设置通信参数。 |
 

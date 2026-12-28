@@ -4,7 +4,7 @@ title: "Customize colors, backgrounds and shortcuts"
 
 ## Preview and apply an online theme
 
-1. Open **Settings → UI Themes → Online**. Search by name and click a theme’s name to see a sample terminal.
+1. Open **Settings → UI Themes → Online**. Search by name and click a theme’s name to see a sample terminal. Click the link icon beside the theme to open its gallery page in your browser.
 2. Hover over the row and click the circled checkmark to try the colors across Electerm. Check your own prompt, selection and cursor.
 3. Choose **Cancel** to restore the previous colors or **Apply** to keep an editable local copy under **List**. You can use that copy offline.
 

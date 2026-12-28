@@ -13,7 +13,11 @@ Start with an SSH bookmark for the correct hostname, port and **remote username*
 
 ## Save a prompted password
 
-Open an existing SSH bookmark with no saved password. If **Save password** appears, check the bookmark name beside it and select it before submitting. Electerm saves the password after successful authentication. Leave it unchecked to be prompted next time. The option can be absent for a one-off connection, a shared profile or a bookmark configured for MFA.
+At the SSH password prompt, check the bookmark name next to **Save password**. Select it before submitting to save the password only after a successful login. If the username was also missing, the checkbox offers to save both. Leave it unchecked for a one-off login.
+
+- **Quick Connect.** When you connect without a saved bookmark or password, opting in creates a bookmark in the default group.
+- **Rejected password.** If a saved password fails, select the checkbox when entering its replacement. Only the accepted password is saved.
+- **Keyboard-interactive login.** A single account password prompt can offer the same option. A combined password and verification code prompt does not. The option can also be absent for profiles or bookmarks configured for MFA.
 
 If the server requires **both a key and an account password**, configure the key and supply the account password when requested. The key passphrase unlocks the private key locally. It does not satisfy the server’s password prompt.
 

@@ -9,6 +9,7 @@ Electerm opens local shells, remote terminals, graphical desktops and file brows
 | Run commands on this computer | Open a local terminal from the new-tab menu. Type `pwd` in a Unix shell or PowerShell to see where you are. |
 | Sign in to a server | [Quick Connect](/quick-connect/) opens one SSH session. [Bookmarks](/bookmarks/) remember the connection for tomorrow. |
 | Move or edit a remote file | Open the [SFTP pane](/files/) on an SSH connection, or create an FTP bookmark for a file-only service. |
+| Help someone on the same LAN | Use [Electerm Remote](/electerm-remote/) to share and control a desktop with a temporary link. |
 | See a remote desktop or virtual machine | Choose [RDP, VNC or SPICE](/desktops/) according to the service running on it. |
 | Talk to a switch or board | Use a [serial or Telnet bookmark](/consoles/) so you can configure the device’s line settings. |
 

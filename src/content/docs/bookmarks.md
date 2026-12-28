@@ -12,6 +12,8 @@ Under **Settings → Profiles**, create a profile for common authentication sett
 
 ## Organize the tree
 
+The number beside a bookmark in the sidebar and the tab bar’s **+** menu counts open tabs from that bookmark. Closing a tab reduces the count. The badge disappears when you close the last one.
+
 Group hosts by project or environment. The square beside the title opens the icon picker for a bookmark or category. Use a built-in icon for a mark that travels across computers. A local image path requires the image on each machine. The double-click-to-open preference helps when you often select entries in the sidebar or history without opening a connection.
 
 Drag a category onto another category. Drop on the **top third** to put it before the target, the **middle** to nest it inside, or the **bottom third** to put it after. For example, drop *Staging* in the middle of *Project A* to make it a subcategory. The default category must stay at the top level.

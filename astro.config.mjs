@@ -39,7 +39,7 @@ gtag('config', 'G-LCY5SM7M8J');`
         {
           label: 'Connect to a system',
           translations: { 'zh-CN': '连接主机与设备' },
-          items: ['bookmarks', 'ssh-auth', 'ssh-network', 'desktops', 'consoles', 'launch']
+          items: ['bookmarks', 'ssh-auth', 'ssh-network', 'electerm-remote', 'desktops', 'consoles', 'launch']
         },
         {
           label: 'Daily work',

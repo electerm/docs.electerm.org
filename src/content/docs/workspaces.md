@@ -13,6 +13,10 @@ In startup settings, select a workspace to open at launch, or choose individual 
 
 ## Switch tabs or open another shell
 
+By default, **Ctrl+Tab** follows tab order. To jump back to the last tab you used, open **Settings → General**, search for `Ctrl+Tab` and set **Tab switching order** to **Most recently used**.
+
+Hold **Ctrl** and tap **Tab** to step through recent tabs in the current pane. **Ctrl+Shift+Tab** goes in reverse. Release **Ctrl** to choose a tab. Only that tab moves to the front of the history, so a quick **Ctrl+Tab** switches back and forth between two tabs. Choose **Sequential** to restore the default.
+
 - Press **Alt+1** through **Alt+9** to select the first nine tabs in order across panes. Use **Settings → Shortcuts → Tab number (1–9)** to change or disable the numbered shortcut.
 - Right-click a connected SSH tab and choose **New Tab on Same Connection** when offered. You get a separate shell on the authenticated connection without repeating MFA. **Duplicate** starts a separate connection.
 - Under **Settings → General → Double-click tab action**, choose **Duplicate** (default), **Close** or **Turn off**. This preference is independent of double-clicking bookmarks in the sidebar.
