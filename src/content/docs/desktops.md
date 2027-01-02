@@ -2,7 +2,7 @@
 title: "Open an RDP, VNC, SPICE or web session"
 ---
 
-If both computers run Electerm desktop on the same trusted LAN, you can [share a desktop with Electerm Remote](/electerm-remote/) without setting up a separate server.
+If both computers run Electerm desktop, [share the primary display with Electerm Remote](/electerm-remote/). Connect directly on a trusted LAN or use the free service or a self-hosted server over the internet. For an existing RDP, VNC or SPICE server, choose the matching bookmark below.
 
 ## Connect to a Windows desktop
 

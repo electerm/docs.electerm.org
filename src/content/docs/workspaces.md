@@ -1,5 +1,5 @@
 ---
-title: "Save and restore workspaces"
+title: "Move tabs and save workspaces"
 ---
 
 ## Save a workspace for a project
@@ -10,6 +10,16 @@ title: "Save and restore workspaces"
 4. Finish any running work before loading another workspace: loading closes the current tabs and opens new sessions from the saved references. Shell processes and scrollback are outside the saved layout.
 
 In startup settings, select a workspace to open at launch, or choose individual bookmarks. A selected workspace takes priority, followed by selected bookmarks, then the default-tab preference. Starting Electerm at OS login is a separate setting in your operating system’s login or startup applications.
+
+## Move a tab between windows
+
+On desktop, drag a tab out of the window and release it over the desktop to open a new window. To move it back, drop it on the other window’s tab bar. A running terminal keeps its shell and scrollback.
+
+- If the tab stays put, wait for transfers to finish, save and close any open file editors and resume a paused terminal view.
+- Disconnect an [Electerm Remote](/electerm-remote/) viewer before moving its tab. Ask the host for a fresh invitation if you used a one-time link.
+- An active RDP, VNC or SPICE session may prompt you to reconnect. A web tab reopens its original URL, so save your work first.
+
+To get a warning before closing a live session or interrupting a transfer, open **Settings → General → Startup** and enable **Confirm before closing a connected tab**. This also applies when loading another workspace. It is off by default.
 
 ## Switch tabs or open another shell
 

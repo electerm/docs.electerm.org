@@ -18,6 +18,8 @@ From the system shell, run `electerm alex@server.example.com:2222` with your own
 
 Open the **Deep link** settings and use the registration control to register Electerm with the operating system for supported protocols. Test using an address such as `ssh://alex@server.example.com:2222`. Confirm the OS or browser’s “open application” prompt and check the new tab. If another client opens, inspect the OS handler for that scheme. Quick Connect also accepts the address directly inside Electerm. Keep credentials out of links you share.
 
+An SSH deep link cannot enable agent forwarding, X11 forwarding or an inbound tunnel (**R→L** or **-R SOCKS**). Review the destination and set up any required [forwarding](/ssh-network/) in a trusted bookmark.
+
 ## Wiki reference
 
 - [Command-line arguments](https://github.com/electerm/electerm/wiki/Command-line-usage)

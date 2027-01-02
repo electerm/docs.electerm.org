@@ -18,6 +18,8 @@ title: "从命令行或链接启动连接"
 
 在**深度链接**设置中使用注册按钮，将 Electerm 注册为支持协议的系统处理程序。使用 `ssh://alex@server.example.com:2222` 这样的地址测试，确认浏览器或系统的打开应用提示，再核对新建的标签页。若打开其他客户端，请检查系统中该协议的默认处理程序。也可以直接把地址输入 Electerm 的快速连接。分享链接时不要附带凭据。
 
+SSH 深度链接不能启用代理转发、X11 转发或入站隧道（**R→L** 或 **-R SOCKS**）。核对目标主机后，在可信书签中配置所需的[转发方式](/zh-cn/ssh-network/)。
+
 ## Wiki 参考
 
 - [命令行参数](https://github.com/electerm/electerm/wiki/Command-line-usage)

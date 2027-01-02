@@ -35,7 +35,8 @@ With the default setup, the user data is under `users/default_user` inside the d
 | SSH works but the SFTP pane fails | Keep working in the shell. Check that SFTP is enabled in the bookmark and that the server allows the SFTP subsystem for this account. If only `exec` is blocked, [folder downloads over SFTP](/files/#download-a-folder-from-a-restricted-server) can still work. |
 | Terminal text is garbled | For SSH, check [encoding and ENV:LANG](/terminal/). For serial devices, check line settings and try a different [serial text encoding](/consoles/#fix-garbled-serial-text). |
 | A sync limit warning appears | Check whether the sync succeeded before downloading elsewhere. See [upload and storage limits](/sync/#check-upload-and-storage-limits) for the 2 MiB upload check and storage warnings. |
-| Remote desktop is blank | Check the [desktop protocol and bookmark settings](/desktops/). |
+| Electerm Remote invitation fails | A `/join/` link works for one attempt. Ask for a new link and password. Check [free server limits](/electerm-remote/#free-server-limits) or [network and host permissions](/electerm-remote/#if-you-cannot-connect-or-control-the-desktop). |
+| RDP, VNC or SPICE desktop is blank | Check the [desktop protocol and bookmark settings](/desktops/). |
 | The file pane follows the wrong directory | Check the [directory-follow setting](/files/). |
 | A saved bookmark is missing | Check which data root, user directory, and sync direction you are using before writing new data. See [Data recovery](/recovery/). |
 

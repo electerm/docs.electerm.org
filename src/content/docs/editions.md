@@ -11,6 +11,8 @@ Choose the edition by asking where the connection will originate and where your 
 | Electerm Online | The hosted service | Sign in at [Electerm Online](https://cloud.electerm.org/) and add a reachable host or import a bookmark. |
 | Self-hosted electerm-web | The machine running your web backend | Put the backend on a machine that can reach your hosts, then sign in from a browser. |
 
+To share your screen or control another computer with [Electerm Remote](/electerm-remote/), use the desktop app on both computers, even when you run your own Remote server.
+
 ## Use Electerm in a browser
 
 For the hosted edition, sign in with GitHub. To bring over desktop bookmarks, make a data export and import it into the online edition. A private hostname that resolves only on your laptop may be unreachable from the service.

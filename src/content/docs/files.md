@@ -28,6 +28,8 @@ Click in the local or remote file list and press **Ctrl+F** (**⌘F** on macOS).
 
 Start a folder download as usual. If the server refuses to run remote commands (`exec`), Electerm can copy the folder over SFTP alone. Both the `tar` and SFTP methods follow symbolic links. Check links first if they point to large directories or files outside the folder you meant to copy.
 
+Deleting a symbolic link to a folder over SFTP removes the link and leaves the target folder intact. If you open the link first, changes you make inside it affect the target files. You can also open linked folders over FTP.
+
 ## Edit remote text or open a binary file
 
 - **Built-in editor.** Double-click a small remote text file. Check its path, save a change and reopen it to verify the result.

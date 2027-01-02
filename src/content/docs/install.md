@@ -32,6 +32,8 @@ Launch Electerm from your applications menu. On Windows you can also [open a fol
 
 ## Choose a build and keep it up to date
 
+On Linux ARM64, run `getconf PAGESIZE` if you are unsure which build to use. For `65536` (64 KiB pages), use Electerm v8.0.6 or later with Electron 44 or newer.
+
 On Linux, check your CPU with `uname -m` and the installed glibc with `ldd --version`. Match both against the release files, especially on older distributions and LoongArch systems with different ABIs. Windows 7 and older macOS releases have separately labeled builds where available. The platform download page also links to Android, HarmonyOS and iOS editions.
 
 If you installed through a package manager or store, update through that channel. For a standalone installation, use the in-app update notification or install the new package over the existing version. Export a backup before a major-version migration. The AtomGit mirror is another source for project releases when GitHub is slow to reach.

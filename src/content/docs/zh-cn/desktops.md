@@ -2,7 +2,7 @@
 title: "使用 RDP、VNC、SPICE 或网页标签"
 ---
 
-如果两台电脑都安装了 Electerm 桌面版，且在同一可信局域网内，可以[用 Electerm Remote 共享桌面](/zh-cn/electerm-remote/)，无需另外搭建服务。
+如果两台电脑都安装了 Electerm 桌面版，可以[用 Electerm Remote 共享主屏幕](/zh-cn/electerm-remote/)。在可信局域网内可直接连接，跨网络时可选择官方免费服务或自建服务器。已有 RDP、VNC 或 SPICE 服务时，按下文选择对应的书签。
 
 ## 连接 Windows 桌面
 

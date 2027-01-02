@@ -11,6 +11,12 @@ Start with an SSH bookmark for the correct hostname, port and **remote username*
 | A key loaded in an agent | Enable SSH agent for the connection. Check that the agent has the intended identity and that Electerm can see its socket. |
 | An OpenSSH user certificate | Pair the signed **user certificate** with its matching private key. Check the certificate’s validity and the account principal assigned by your administrator. |
 
+## Check the server identity
+
+If several SSH services share a hostname, verify the host key for the port you are using. For example, the `known_hosts` entry for port 2222 uses `[server.example.com]:2222`. Electerm respects revoked keys and port exclusions. If a key changes unexpectedly, check the fingerprint with the administrator before continuing.
+
+For older devices, the default settings negotiate supported legacy algorithms during the first handshake. If you see a negotiation error, check whether the bookmark restricts the available algorithms.
+
 ## Save a prompted password
 
 At the SSH password prompt, check the bookmark name next to **Save password**. Select it before submitting to save the password only after a successful login. If the username was also missing, the checkbox offers to save both. Leave it unchecked for a one-off login.

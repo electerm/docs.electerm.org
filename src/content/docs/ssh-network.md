@@ -6,7 +6,9 @@ title: "Jump hosts, tunnels and graphical SSH apps"
 
 Enter the final destination on the SSH bookmark. In **Connection Hopping**, add each intermediate host with its own username and authentication. Read the route preview from left to right: laptop, first gateway, next gateway, destination. This is especially important when opening bookmarks from versions before 1.50.65. Save, reconnect and check the destination with `hostname`.
 
-If your organization provides an HTTP or SOCKS proxy, enter its URL in the proxy field; use a session-specific setting when only that bookmark needs it. A **proxy command** instead runs a local connector that provides the SSH transport. For NetBird, check that the desktop can run the NetBird client and complete its sign-in before testing the bookmark.
+Enter the proxy URL in the proxy field, for example `https://proxy.example.com:3128` or `socks5://127.0.0.1:1080`. Electerm supports HTTP and HTTPS proxies and treats `socks://` as SOCKS5. Use a session-specific setting if only one bookmark needs the proxy.
+
+A **proxy command** runs a local connector that provides the SSH transport. For NetBird, check that the desktop can run the NetBird client and complete its sign-in before testing the bookmark.
 
 ## Preview a service through an SSH session
 
@@ -18,6 +20,8 @@ Suppose your development app listens on port 3000 on the SSH server. Open the pl
 | R→L | SSH server | Client |
 | -D SOCKS | Client | SSH server, per SOCKS request |
 | -R SOCKS | SSH server | Client, per SOCKS request |
+
+When importing OpenSSH config, check the destination in each `RemoteForward` entry. For example, `RemoteForward 9000 localhost:3000` forwards from server port 9000 to port 3000 on your computer (**R→L**). Without a destination, `RemoteForward 9000` creates a SOCKS listener on the server (**-R SOCKS**).
 
 In separate IPv6 host and port fields, enter the bare address such as `::1`. If a tunnel fails, check the listener port, the service address as seen from the destination side, and whether the server permits forwarding.
 

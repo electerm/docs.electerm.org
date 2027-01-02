@@ -18,11 +18,15 @@ description: 使用快速连接打开远程终端。
 
 ## 保存常用连接
 
-经常访问同一台服务器时可创建[书签](/zh-cn/bookmarks/)。使用密钥时，请选择对应的 [SSH 验证方式](/zh-cn/ssh-auth/)。快速连接也接受其他协议地址，例如 `rdp://pc.example.com:3389` 或 `serial://COM3?baudRate=9600`。在可信局域网内，还可以粘贴 [Electerm Remote 邀请链接](/zh-cn/electerm-remote/)来控制共享桌面。
+经常访问同一台服务器时可创建[书签](/zh-cn/bookmarks/)。使用密钥时，请选择对应的 [SSH 验证方式](/zh-cn/ssh-auth/)。快速连接也接受其他协议地址，例如 `rdp://pc.example.com:3389` 或 `serial://COM3?baudRate=9600`。
 
 要在已连接的 SSH 会话中再开一个 shell，右键点击标签页。如果菜单中有**使用当前连接打开新标签页**，选择它即可复用已通过验证的连接，无需再次进行多因素认证。要在登录成功后自动创建书签，可在提示框中选择[保存密码](/zh-cn/ssh-auth/#保存登录时输入的密码)。
 
-快速连接地址不能启用 X11 转发。请在可信的 [SSH 书签](/zh-cn/ssh-network/)中手动开启。
+快速连接地址不能启用 X11 转发、SSH 代理转发或在 SSH 服务器上监听的隧道。请在可信的 [SSH 书签](/zh-cn/ssh-network/)中手动配置。
+
+## 连接共享桌面
+
+将完整的 [Electerm Remote 邀请链接](/zh-cn/electerm-remote/)粘贴到**快速连接**。通过互联网连接时，核对服务器地址后输入对方另行发送的密码。局域网临时链接已包含密码，请勿公开分享。
 
 ## Wiki 参考
 
