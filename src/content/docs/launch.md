@@ -16,7 +16,7 @@ Run these examples in a system shell after installing the launcher. The JSON exa
 electerm --new-window alex@server.example.com:2222
 electerm server.example.com -l alex -P 2222 -i ~/.ssh/id_ed25519 -t "Build host"
 electerm -tp telnet -opts '{"host":"192.0.2.10","port":23}'
-electerm -tp serial -opts '{"port":"COM3","baudRate":115200}'
+electerm -tp serial -opts '{"path":"COM3","baudRate":115200}'
 electerm -bo ./workflow.json
 ```
 

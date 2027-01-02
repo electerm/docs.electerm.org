@@ -25,6 +25,8 @@ In the built-in RDP tab, open **File transfers** in the toolbar. The server must
 
 The built-in client works with modern Windows hosts such as Windows 11 and Windows Server 2016. Older hosts including Windows Server 2008 and 2012, third-party servers and nonstandard configurations may reject the connection or lack features.
 
+The built-in tab transfers files through the clipboard. Use the native Windows client if you need drive or USB redirection, audio or multiple monitors.
+
 First verify the host, port and Network Level Authentication setting. On Windows, try **Open with the local RDP client** on the bookmark’s **Auth** tab. If that works, report the server version and the built-in client’s error. A successful connection with a failed file transfer is a separate issue. Check clipboard redirection on the server.
 
 ## Wiki reference
