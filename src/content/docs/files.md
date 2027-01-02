@@ -59,12 +59,7 @@ Toggle the paperclip in the session toolbar, then run `cd` to another directory 
 
 For a file-only server, create an **FTP** bookmark with its host, account and port. Select **Secure** if the service uses FTPS. SFTP uses SSH and belongs in an SSH bookmark.
 
-If FTP login works but folder listings or transfers fail, check the switches below **Secure** in the FTP bookmark. Both default to off and apply only to direct IPv4 connections without a proxy.
-
-- **Ignore PASV IP** uses the login server’s address and the port from the PASV reply. Try it for `PASV returned another host`.
-- **Skip EPSV (IPv4)** goes straight to PASV. Try it if EPSV times out but PASV works.
-
-Choose **Save and connect**, open a folder and download a small file. Testing login alone does not test the data connection.
+If you can log in but cannot list a directory, check [FTP passive mode](#ftp-passive-mode).
 
 Drop a local file onto an SSH terminal to choose **trz** or **rz** when the matching receiver is installed remotely. **Paste path** writes the quoted path into the command line. To receive a file from a remote shell, use its corresponding `tsz` or `sz` sender. A local terminal accepts dropped paths. For two remote locations, check both session names and destination directories before starting a transfer.
 
@@ -74,12 +69,12 @@ Watch the [terminal and SFTP split-view demonstration](https://electerm.org/vide
 
 ## FTP passive mode
 
-If login works but listing a folder or transferring a file fails, edit the **FTP** bookmark. These switches apply to direct IPv4 connections. Proxied transfers use a separate negotiation path. Look below **Secure** and change only the switches that match the failure.
+If FTP login works but folder listings or transfers fail, check the switches below **Secure** in the FTP bookmark. Both default to off and apply only to direct IPv4 connections without a proxy.
 
 | Symptom | Ignore PASV IP | Skip EPSV (IPv4) |
 | --- | --- | --- |
 | Both operations work | Off | Off |
-| PASV returns a different host, often 127.0.0.1 | On | Off |
+| `PASV returned another host`, often 127.0.0.1 | On | Off |
 | EPSV times out or is refused, and PASV works | Off | On |
 | Both failures occur | On | On |
 
@@ -87,7 +82,6 @@ If login works but listing a folder or transferring a file fails, edit the **FTP
 
 ## Wiki reference
 
-- [FTP passive mode and bookmark options](https://github.com/electerm/electerm/wiki/FTP-passive-mode)
 - [How the terminal reports its working directory](https://github.com/electerm/electerm/wiki/How-Electerm-Gets-the-Current-Working-Directory-%28pwd%29-in-Terminal-When-%22SFTP-Follow-Terminal-Path%22-Is-Enabled)
 - [Path-follow limitations](https://github.com/electerm/electerm/wiki/Warning-about-sftp-follow-ssh-path-function)
 

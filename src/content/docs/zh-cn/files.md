@@ -59,12 +59,7 @@ title: "传输、比较和编辑文件"
 
 只有文件服务的主机可新建 **FTP** 书签，填写主机、账号和端口。FTPS 服务还需要勾选 **Secure**。使用 SSH 的 SFTP 请在 SSH 书签中启用。
 
-如果 FTP 可以登录，但列目录或传输失败，请检查 FTP 书签中 **Secure** 下方的两个开关。两者默认关闭，仅对未使用代理的 IPv4 直连生效。
-
-- **忽视 PASV IP** 使用登录服务器的地址和 PASV 返回的端口。遇到 `PASV returned another host` 时可以尝试。
-- **跳过 EPSV (IPv4)** 直接使用 PASV。若 EPSV 超时而 PASV 可用，可以开启此项。
-
-点击**保存并连接**，打开目录并下载一个小文件。仅测试登录无法验证数据连接。
+如果可以登录却无法列出目录，请检查 [FTP 被动模式](#ftp-被动模式)。
 
 将本地文件拖进 SSH 终端时，远端安装了对应接收程序就可以选 **trz** 或 **rz**。选择**粘贴路径**会把带引号的路径输入命令行。从远端发回文件可使用相应的 `tsz` 或 `sz`。拖入本地终端会输入文件路径。在两个远程位置之间传输前，核对两端会话名和目标目录。
 
@@ -74,20 +69,19 @@ title: "传输、比较和编辑文件"
 
 ## FTP 被动模式
 
-这两个开关适用于 IPv4 直连，代理传输另行协商。如果能登录却无法列出目录或传输文件，请编辑 **FTP** 书签，在**安全连接**下方根据故障选择开关。
+如果 FTP 可以登录，但列目录或传输失败，请检查 FTP 书签中 **Secure** 下方的两个开关。两者默认关闭，仅对未使用代理的 IPv4 直连生效。
 
-| 现象 | 忽略 PASV IP | 跳过 EPSV（IPv4） |
+| 现象 | 忽视 PASV IP | 跳过 EPSV（IPv4） |
 | --- | --- | --- |
 | 列目录和传输都正常 | 关 | 关 |
-| PASV 返回其他主机地址，常见为 127.0.0.1 | 开 | 关 |
+| 提示 `PASV returned another host`，常见为 127.0.0.1 | 开 | 关 |
 | EPSV 超时或被拒绝，PASV 正常 | 关 | 开 |
 | 两种情况同时出现 | 开 | 开 |
 
-**忽略 PASV IP** 会沿用控制连接的主机地址，只采用 PASV 返回的端口。**跳过 EPSV** 会在 IPv4 下直接尝试 PASV。保存并重新连接，打开目录并传输一个小文件。如果仍然失败，检查服务器被动端口范围和防火墙。
+**忽视 PASV IP** 会沿用控制连接的主机地址，只采用 PASV 返回的端口。**跳过 EPSV** 会在 IPv4 下直接尝试 PASV。保存并重新连接，打开目录并传输一个小文件。如果仍然失败，检查服务器被动端口范围和防火墙。
 
 ## Wiki 参考
 
-- [FTP 被动模式和书签选项](https://github.com/electerm/electerm/wiki/FTP-passive-mode#中文)
 - [终端如何报告当前工作目录](https://github.com/electerm/electerm/wiki/How-Electerm-Gets-the-Current-Working-Directory-%28pwd%29-in-Terminal-When-%22SFTP-Follow-Terminal-Path%22-Is-Enabled)
 - [目录跟随的局限](https://github.com/electerm/electerm/wiki/Warning-about-sftp-follow-ssh-path-function)
 
