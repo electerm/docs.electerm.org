@@ -11,6 +11,8 @@ title: "选择桌面版、移动版或网页版"
 | Electerm 在线版 | 托管服务器 | 登录 [Electerm 在线版](https://cloud.electerm.org/)，添加能从服务端访问的主机，或导入书签。 |
 | 自托管 electerm-web | 运行后端的机器 | 把后端部署在能访问目标主机的位置，从浏览器登录。 |
 
+要用 [Electerm Remote](/zh-cn/electerm-remote/) 共享屏幕或控制另一台电脑，两台电脑都需要安装桌面版。使用自建的 Remote 服务器时也一样。
+
 ## 在浏览器使用 Electerm
 
 托管版使用 GitHub 登录。可从桌面版导出数据，再导入在线版。仅在笔记本内网能解析的主机名，托管服务器可能无法访问。

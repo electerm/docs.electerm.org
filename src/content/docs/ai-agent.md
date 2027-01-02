@@ -3,7 +3,7 @@ title: "Run tasks with agent mode"
 description: Let the AI run commands, change settings and manage files, with approval controls.
 ---
 
-In the AI panel, switch from **Ask** to **Agent** and describe a task — for example, "find what is filling /var on this host and show me the biggest directories". The agent plans shell steps, runs them in a terminal, reads the output and continues until the task is done or it needs you. A run takes at most 150 tool steps; the stop button cancels it.
+In the AI panel, switch from **Ask** to **Agent** and describe a task — for example, "find what is filling /var on this host and show me the biggest directories". The agent plans shell steps, runs them in a terminal, reads the output and continues until the task is done or it needs you. Use the stop button to cancel a run at any time.
 
 Before you start, [connect a model](/ai-setup/) whose provider supports tool calling. If chat works but the agent cannot call tools, check the API format and the provider's tool support — the same model name at different providers can behave differently.
 

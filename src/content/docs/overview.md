@@ -9,6 +9,7 @@ Electerm opens local shells, remote terminals, graphical desktops and file brows
 | Run commands on this computer | Open a local terminal from the new-tab menu. Type `pwd` in a Unix shell or PowerShell to see where you are. |
 | Sign in to a server | [Quick Connect](/quick-connect/) opens one SSH session. [Bookmarks](/bookmarks/) remember the connection for tomorrow. |
 | Move or edit a remote file | Open the [SFTP pane](/files/) on an SSH connection, or create an FTP bookmark for a file-only service. |
+| Help someone on another computer | Use [Electerm Remote](/electerm-remote/) to share a desktop over a LAN, the free internet service or your own server. |
 | See a remote desktop or virtual machine | Choose [RDP, VNC or SPICE](/desktops/) according to the service running on it. |
 | Talk to a switch or board | Use a [serial or Telnet bookmark](/consoles/) so you can configure the device’s line settings. |
 
@@ -19,7 +20,9 @@ Electerm opens local shells, remote terminals, graphical desktops and file brows
 3. Open a second tab and arrange both tabs in a [workspace](/workspaces/). Save the layout so you can reconnect to the same set of hosts later.
 4. When a command becomes part of your routine, [save it as a quick command](/quick-commands/). To take your bookmarks to a second computer, [export or sync your data](/sync/).
 
-Use **⋮** in the bookmarks sidebar to expand the tree or open several connections. The **Layout** menu at the left of the tab bar arranges sessions. Each session has its own toolbar. The footer gives you access to history and quick commands.
+Use **⋮** in the bookmarks sidebar to expand the tree or open several connections. The **Layout** menu at the left of the tab bar arranges sessions. On desktop, you can also [drag tabs between windows](/workspaces/#move-a-tab-between-windows). Each session has its own toolbar. The footer gives you access to history and quick commands.
+
+Pinch with two fingers on a touchpad or touchscreen to zoom the whole interface, including tabs and side panels.
 
 ## Find and edit a setting
 

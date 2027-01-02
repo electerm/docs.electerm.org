@@ -17,6 +17,10 @@ Open a local-terminal bookmark to reuse your shell, starting directory and displ
 
 Set shared preferences under **Settings → Terminal**. Use **Shortcuts** to inspect or change key bindings. The touch shortcut bar makes keys such as Esc, Ctrl and Tab available on small screens.
 
+## Review a large paste
+
+By default, pasting more than 500 characters opens a confirmation dialog. Edit the text directly in the **Paste** box to remove unwanted commands or trailing line breaks. Choose **OK** to paste the edited text into the terminal or **Cancel** to send nothing. To restore the dialog, turn off **Disable confirm for large clipboard content** in **Settings → Terminal**.
+
 ## Keep output and recognize busy tabs
 
 Open **Settings → Terminal → Sessions**. These settings control different kinds of activity.
@@ -28,7 +32,9 @@ Open **Settings → Terminal → Sessions**. These settings control different ki
 | Notice output in a hidden tab | Set **Unseen output in tabs** to **Temporary** (four seconds after the last output), **Until viewed** or **Off**. A tab currently displayed in another pane counts as viewed. |
 | Notice a terminal bell (BEL) | Choose **Off**, **Tab icon only** or **Tab icon + desktop notification** under **Terminal bell**. The icon marks a hidden tab until you view it. The desktop option also alerts you when Electerm is out of focus, if your system allows notifications. |
 
-Try **Until viewed** for a long build. A bell in a visible pane produces no alert while Electerm has focus. To test the icon, switch to another tab before the bell rings. Use [numbered tab shortcuts](/workspaces/) to return to the session.
+**Terminal bell** also handles OSC 9 and OSC 777 notifications. Desktop alerts include the program’s message unless **Hide IP** is on. Click the notification to return to the tab.
+
+Try **Until viewed** for a long build. A bell in a visible pane produces no alert while Electerm has focus. To test the icon, switch to another tab before the bell rings. Use [Ctrl+Tab or a numbered shortcut](/workspaces/#switch-tabs-or-open-another-shell) to return to the session.
 
 ## View images and keep a session connected
 

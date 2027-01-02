@@ -4,7 +4,9 @@ title: "Install widgets and connect an MCP client"
 
 ## Install a widget from the registry
 
-Open **Settings → Widgets → Online**, find the widget and review its source and version. Install it, select it in the installed list and open its configuration. For example, install the **Fatfish Terminal Watermark**, enable it and adjust its appearance in a terminal. Disable the widget to compare the result. The [registry](https://widgets.electerm.org/) also lists project repositories.
+Open **Settings → Widgets → Online**. Combine a search term with a category and one or more tags. Results must match every selected tag. Click a category or tag on a widget to clear the other filters and see everything with that label.
+
+Review the widget’s source and version. Install it, select it in the installed list and open its configuration. For example, install the **Fatfish Terminal Watermark**, enable it and adjust its appearance in a terminal. Disable the widget to compare the result. The [registry](https://widgets.electerm.org/) also lists project repositories.
 
 Use **Widgets → Import** to install a widget from a supported repository or local package. Inspect the manifest and source first: a widget may include executable code. Widget authors can start with the [official examples](https://github.com/electerm/electerm-widget-examples) and use the wiki for manifest fields, configuration forms and UI integration.
 

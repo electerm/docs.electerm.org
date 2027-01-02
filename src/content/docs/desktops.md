@@ -2,6 +2,8 @@
 title: "Open an RDP, VNC, SPICE or web session"
 ---
 
+If both computers run Electerm desktop, [share the primary display with Electerm Remote](/electerm-remote/). Connect directly on a trusted LAN or use the free service or a self-hosted server over the internet. For an existing RDP, VNC or SPICE server, choose the matching bookmark below.
+
 ## Connect to a Windows desktop
 
 Create an **RDP** bookmark, enter the PC’s hostname and RDP port (usually 3389), then supply the login details. Set network level authentication to match the server. Save and open the bookmark. On Windows you can switch on **Open with the local RDP client** in the bookmark’s Auth tab to launch Remote Desktop Connection in its own window. This is useful when a server requires a feature available in the Windows client.
@@ -15,7 +17,7 @@ In the built-in RDP tab, open **File transfers** in the toolbar. The server must
 
 ## Choose VNC or SPICE
 
-- **VNC** connects to a VNC server using the host, port and server credentials. Enable **view only** for observation. Use viewport scaling to fit the window. On a slow connection, lower image quality and test the result. If authentication fails, check the server’s supported security type.
+- **VNC** connects to a VNC server using the host, port and server credentials. Enable **view only** for observation. Use viewport scaling to fit the window. On a slow connection, lower image quality and test the result. If authentication fails, check the server’s supported security type. In an interactive session, Electerm sends changed local clipboard text to the server when you click in the desktop or use a paste shortcut such as **Ctrl+V**. After reconnecting, the next click or paste can send the same text again.
 - **SPICE** opens a virtual machine’s graphical console. Import the console’s `.vv` file or fill in its host and port. For a TLS console, enter the CA certificate and certificate subject supplied by the virtualization platform. Refresh an expired console ticket at that platform.
 - **Web** bookmarks open an HTTP or HTTPS page in a tab. Enter the full URL and save it alongside the related host. The bookmark can hide the address bar when used as a dedicated dashboard.
 

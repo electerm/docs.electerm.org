@@ -12,7 +12,7 @@ Electerm is a free, open-source terminal and file manager that speaks SSH, SFTP,
 | Run commands on this computer | Local terminals with your own shell and starting directory. |
 | Sign in to a server | [SSH](/quick-connect/) with password, key, agent or certificate auth, jump hosts and tunnels. |
 | Move or edit a remote file | An [SFTP/FTP file manager](/files/) beside the shell, with drag-and-drop and double-click editing. |
-| See a remote desktop | [RDP, VNC or SPICE](/desktops/) sessions in a tab. |
+| See a remote desktop | Use [Electerm Remote](/electerm-remote/) over the internet or a trusted LAN, or connect to an [RDP, VNC or SPICE](/desktops/) server. |
 | Talk to a switch or board | [Serial and Telnet consoles](/consoles/) with configurable line settings. |
 | Let AI help | [AI chat and agent mode](/ai/) for command help, generated bookmarks and themes, and tasks run in the terminal. |
 

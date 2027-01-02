@@ -5,7 +5,7 @@ description: Ask questions, generate commands, and let the agent run tasks in yo
 
 Open the AI panel beside your session. Choose **Ask** for chat or **Agent** to carry out a task. [Connect a model](/ai-setup/) once to use it in both modes and in the bookmark, theme and quick-command editors.
 
-> Text you send to a remote model travels over the internet and may be logged by the provider. Never paste real passwords, private keys or API secrets into AI prompts unless you run a local or trusted model.
+> Content you send to a remote model travels over the internet and may be logged by the provider. Never paste real passwords, private keys or API secrets into AI prompts unless you run a local or trusted model.
 
 ## Ask mode: chat beside the terminal
 
@@ -14,11 +14,11 @@ Open the AI panel and stay in **Ask** mode to:
 - **Generate commands and scripts.** Describe the goal and your shell; the answer arrives as markdown. Every code block has **Copy** and **Run in terminal** buttons — run sends it to the tabs you pick in the panel's terminal selector.
 - **Explain output.** Select text in a terminal, right-click and choose **explain with AI**, or paste output into the chat.
 - **Fix errors.** Paste the failing command and its stderr for a corrected version.
-- **Attach context.** Use the paperclip button or drag-and-drop: images (png/jpg/webp/gif, up to 5 MB per message) and text files (up to 100 KB per message).
+- **Attach context.** Paste a screenshot directly into the chat box and check it for sensitive details before sending. You can also use the paperclip or drag in files. Each message accepts up to 5 MB of images (PNG, JPEG, WebP or GIF) and 100 KB of text files. Electerm reads the first 50 KB of each text file.
 
 Chats are kept as sessions you can reload, rename or delete. A context indicator shows how much of the model's window the conversation uses; turn on **Auto compress** (or press **compress**) to summarize old turns before the window fills up. The stop button cancels a running answer.
 
-The command-suggestions dropdown in a terminal also has a **get AI suggestions** button; suggestions are cached locally to save API calls.
+The command-suggestions dropdown in a terminal also has a **get AI suggestions** button. Electerm caches up to 100 entries locally to reduce repeat requests.
 
 ## Agent mode: AI that acts
 

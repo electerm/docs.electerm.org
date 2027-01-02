@@ -12,7 +12,7 @@ Electerm 是一款免费开源的终端与文件管理器，集 SSH、SFTP、FTP
 | 在本机执行命令 | 本地终端，使用自己的 shell 和起始目录。 |
 | 登录服务器 | [SSH](/zh-cn/quick-connect/)，支持密码、密钥、agent、证书认证、跳板机和隧道。 |
 | 传输或编辑远程文件 | 终端旁的 [SFTP/FTP 文件管理器](/zh-cn/files/)，支持拖放和双击编辑。 |
-| 查看远程桌面 | 标签页中的 [RDP、VNC 或 SPICE](/zh-cn/desktops/) 会话。 |
+| 查看远程桌面 | 通过互联网或可信局域网使用 [Electerm Remote](/zh-cn/electerm-remote/)，或连接 [RDP、VNC 或 SPICE](/zh-cn/desktops/) 服务器。 |
 | 配置交换机或开发板 | [串口和 Telnet 控制台](/zh-cn/consoles/)，可配置线路参数。 |
 | 让 AI 帮忙 | [AI 聊天与智能体](/zh-cn/ai/)：命令辅助、生成书签和主题、在终端中执行任务。 |
 

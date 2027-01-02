@@ -6,6 +6,8 @@ title: "Back up bookmarks and sync two devices"
 
 Open **Data Sync** on the computer with the settings you want. Export a JSON backup and keep it somewhere private. On the second computer export its existing data first, then import your file. Check a bookmark, a quick command and a theme. Paths to external files, such as private keys or background images, must also exist on the new device.
 
+On mobile, check the **Saved** notification for the `.json` filename and, when available, its folder. Use **Data Sync → Import from file** for backups. If the file is rejected as an invalid backup, Electerm keeps your existing data. For a single bookmark, use the [bookmark importer](/bookmarks/#export-a-project-or-update-a-saved-password).
+
 ## Set up recurring sync
 
 1. Choose a backend and the data sets you want to transfer. These include bookmarks and groups, profiles, address bookmarks, quick commands, themes, workspaces, triggers and selected settings.

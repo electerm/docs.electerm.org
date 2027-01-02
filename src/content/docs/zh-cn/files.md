@@ -10,9 +10,25 @@ title: "传输、比较和编辑文件"
 
 在**设置 → 通用 → SFTP → 大小**中选择文件大小单位。**MB** 按十进制计算，**MiB** 按二进制计算，需要精确核对时可选 **B**（字节）。桌面版默认开启**删除本地文件时移到废纸篓**。**删除远程文件不会经过本机回收站**，请先核对所在面板和路径。
 
+## 同步浏览本地和远程目录
+
+1. 显示 SFTP 的两个面板，分别打开对应的项目目录，例如**本地**的 `~/code/app` 和**远程**的 `/var/www/app`。
+2. 等两边的列表加载完毕，点击两个面板标题之间的链条图标，开启同步浏览。鼠标悬停时会显示 **Synchronized browsing**。
+3. 在任一侧双击 `src` 文件夹，或选中后按回车，两边都会进入各自的 `src`。点击 `..` 或向上箭头，两边一起返回上级目录。
+
+如果有一侧目录不存在或无法访问，警告会指出出错的路径，两边都留在原处。再次点击链条图标可以分开浏览。同步浏览默认关闭，重连后需要重新开启。
+
+**同步浏览只联动目录切换**，文件仍需手动传输或编辑。在地址栏输入路径、返回主目录或选择历史记录只影响当前面板。下次打开文件夹时，会从两边当前所在的目录继续联动。[会话工具栏的回形针](#让-sftp-跟随终端目录)单独控制远程面板是否跟随终端目录。
+
+## 在一个面板中查找文件
+
+点击本地或远程文件列表，按 **Ctrl+F**（macOS 上为 **⌘F**），输入部分文件名筛选当前列表。使用拼音等输入法时，选词上屏后才会更新筛选结果。按 **Esc** 清空并关闭筛选框。
+
 ## 从受限服务器下载文件夹
 
 照常下载文件夹即可。若服务器禁止执行远程命令（`exec`），Electerm 可以仅通过 SFTP 复制目录。`tar` 和纯 SFTP 两种方式都会跟随符号链接。如果链接指向大目录或目标文件夹以外的文件，下载前请先确认是否需要这些内容。
+
+通过 SFTP 删除指向文件夹的符号链接时，目标文件夹和里面的文件会保留。如果先打开链接再操作，改动会直接影响目标文件。FTP 也支持打开指向文件夹的链接。
 
 ## 编辑远程文本或打开二进制文件
 
@@ -41,7 +57,14 @@ title: "传输、比较和编辑文件"
 
 ## FTP、FTPS 和终端内传输
 
-只有文件服务的主机可新建 **FTP** 书签，填写主机、账号和端口。FTPS 服务还需要勾选**安全连接**。使用 SSH 的 SFTP 请在 SSH 书签中启用。
+只有文件服务的主机可新建 **FTP** 书签，填写主机、账号和端口。FTPS 服务还需要勾选 **Secure**。使用 SSH 的 SFTP 请在 SSH 书签中启用。
+
+如果 FTP 可以登录，但列目录或传输失败，请检查 FTP 书签中 **Secure** 下方的两个开关。两者默认关闭，仅对未使用代理的 IPv4 直连生效。
+
+- **忽视 PASV IP** 使用登录服务器的地址和 PASV 返回的端口。遇到 `PASV returned another host` 时可以尝试。
+- **跳过 EPSV (IPv4)** 直接使用 PASV。若 EPSV 超时而 PASV 可用，可以开启此项。
+
+点击**保存并连接**，打开目录并下载一个小文件。仅测试登录无法验证数据连接。
 
 将本地文件拖进 SSH 终端时，远端安装了对应接收程序就可以选 **trz** 或 **rz**。选择**粘贴路径**会把带引号的路径输入命令行。从远端发回文件可使用相应的 `tsz` 或 `sz`。拖入本地终端会输入文件路径。在两个远程位置之间传输前，核对两端会话名和目标目录。
 
@@ -64,11 +87,13 @@ title: "传输、比较和编辑文件"
 
 ## Wiki 参考
 
+- [FTP 被动模式和书签选项](https://github.com/electerm/electerm/wiki/FTP-passive-mode#中文)
 - [终端如何报告当前工作目录](https://github.com/electerm/electerm/wiki/How-Electerm-Gets-the-Current-Working-Directory-%28pwd%29-in-Terminal-When-%22SFTP-Follow-Terminal-Path%22-Is-Enabled)
 - [目录跟随的局限](https://github.com/electerm/electerm/wiki/Warning-about-sftp-follow-ssh-path-function)
 
 ## 博客文章
 
+- [SFTP 同步浏览演示](https://electerm.org/blogs/sftp-synchronized-browsing/cn/)
 - [分屏时，终端放哪边由你选](https://electerm.org/blogs/split-view-layout/cn/)
 - [Electerm 终端 + SFTP 分屏：点一下，两边一起看](https://electerm.org/blogs/terminal-sftp-split-view/cn/)
 - [Electerm 拖文件进终端：trz/rz 上传，或只粘贴路径](https://electerm.org/blogs/drag-file-to-terminal/cn/)

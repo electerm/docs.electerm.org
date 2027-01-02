@@ -11,9 +11,19 @@ Start with an SSH bookmark for the correct hostname, port and **remote username*
 | A key loaded in an agent | Enable SSH agent for the connection. Check that the agent has the intended identity and that Electerm can see its socket. |
 | An OpenSSH user certificate | Pair the signed **user certificate** with its matching private key. Check the certificate’s validity and the account principal assigned by your administrator. |
 
+## Check the server identity
+
+If several SSH services share a hostname, verify the host key for the port you are using. For example, the `known_hosts` entry for port 2222 uses `[server.example.com]:2222`. Electerm respects revoked keys and port exclusions. If a key changes unexpectedly, check the fingerprint with the administrator before continuing.
+
+For older devices, the default settings negotiate supported legacy algorithms during the first handshake. If you see a negotiation error, check whether the bookmark restricts the available algorithms.
+
 ## Save a prompted password
 
-Open an existing SSH bookmark with no saved password. If **Save password** appears, check the bookmark name beside it and select it before submitting. Electerm saves the password after successful authentication. Leave it unchecked to be prompted next time. The option can be absent for a one-off connection, a shared profile or a bookmark configured for MFA.
+At the SSH password prompt, check the bookmark name next to **Save password**. Select it before submitting to save the password only after a successful login. If the username was also missing, the checkbox offers to save both. Leave it unchecked for a one-off login.
+
+- **Quick Connect.** When you connect without a saved bookmark or password, opting in creates a bookmark in the default group.
+- **Rejected password.** If a saved password fails, select the checkbox when entering its replacement. Only the accepted password is saved.
+- **Keyboard-interactive login.** A single account password prompt can offer the same option. A combined password and verification code prompt does not. The option can also be absent for profiles or bookmarks configured for MFA.
 
 If the server requires **both a key and an account password**, configure the key and supply the account password when requested. The key passphrase unlocks the private key locally. It does not satisfy the server’s password prompt.
 

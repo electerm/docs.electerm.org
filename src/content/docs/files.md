@@ -10,9 +10,25 @@ title: "Transfer, compare and edit files"
 
 In **Settings → General → SFTP → Size**, choose **MB** (decimal) or **MiB** (binary). Select **B** to compare exact byte counts. On desktop, **Move deleted local files to Trash** is on by default. **Remote deletions bypass the local Trash.** Check the pane and path before deleting.
 
+## Browse matching folders with synchronized browsing
+
+1. Show both SFTP panes. Open the project root on each side, for example `~/code/app` under **Local** and `/var/www/app` under **Remote**.
+2. Wait for both lists to load. Click the **Synchronized browsing** link icon between the pane headings.
+3. Double-click `src` in either pane, or select it and press Enter. Both panes open their own `src` folder. Use `..` or the up arrow to move both up a level.
+
+If either folder is missing or inaccessible, a warning identifies the path and both panes stay where they are. Click the link again to browse independently. Synchronized browsing is off by default and turns off when you reconnect.
+
+**Only navigation is linked.** Files stay untouched until you transfer or edit them. Typing a path, choosing Home or using history moves just that pane. The next time you open a folder, Electerm looks for it under both current paths. The [paperclip in the session toolbar](#keep-sftp-in-the-shells-working-directory) separately makes the remote pane follow the shell.
+
+## Find a file in one pane
+
+Click in the local or remote file list and press **Ctrl+F** (**⌘F** on macOS). Type part of the name to filter that list. With an input method such as Pinyin, the filter updates when you confirm a candidate. Press **Esc** to clear the filter and close it.
+
 ## Download a folder from a restricted server
 
 Start a folder download as usual. If the server refuses to run remote commands (`exec`), Electerm can copy the folder over SFTP alone. Both the `tar` and SFTP methods follow symbolic links. Check links first if they point to large directories or files outside the folder you meant to copy.
+
+Deleting a symbolic link to a folder over SFTP removes the link and leaves the target folder intact. If you open the link first, changes you make inside it affect the target files. You can also open linked folders over FTP.
 
 ## Edit remote text or open a binary file
 
@@ -43,6 +59,13 @@ Toggle the paperclip in the session toolbar, then run `cd` to another directory 
 
 For a file-only server, create an **FTP** bookmark with its host, account and port. Select **Secure** if the service uses FTPS. SFTP uses SSH and belongs in an SSH bookmark.
 
+If FTP login works but folder listings or transfers fail, check the switches below **Secure** in the FTP bookmark. Both default to off and apply only to direct IPv4 connections without a proxy.
+
+- **Ignore PASV IP** uses the login server’s address and the port from the PASV reply. Try it for `PASV returned another host`.
+- **Skip EPSV (IPv4)** goes straight to PASV. Try it if EPSV times out but PASV works.
+
+Choose **Save and connect**, open a folder and download a small file. Testing login alone does not test the data connection.
+
 Drop a local file onto an SSH terminal to choose **trz** or **rz** when the matching receiver is installed remotely. **Paste path** writes the quoted path into the command line. To receive a file from a remote shell, use its corresponding `tsz` or `sz` sender. A local terminal accepts dropped paths. For two remote locations, check both session names and destination directories before starting a transfer.
 
 In **Settings → Terminal**, choose a **sz / tsz download folder** to receive files there across sessions on this device. Clear the field to choose a location each time. This setting applies to terminal transfers. The SFTP pane has its own destination picker.
@@ -64,11 +87,13 @@ If login works but listing a folder or transferring a file fails, edit the **FTP
 
 ## Wiki reference
 
+- [FTP passive mode and bookmark options](https://github.com/electerm/electerm/wiki/FTP-passive-mode)
 - [How the terminal reports its working directory](https://github.com/electerm/electerm/wiki/How-Electerm-Gets-the-Current-Working-Directory-%28pwd%29-in-Terminal-When-%22SFTP-Follow-Terminal-Path%22-Is-Enabled)
 - [Path-follow limitations](https://github.com/electerm/electerm/wiki/Warning-about-sftp-follow-ssh-path-function)
 
 ## Blog walkthroughs
 
+- [Synchronized browsing in the SFTP file manager](https://electerm.org/blogs/sftp-synchronized-browsing/)
 - [Choose where the terminal goes in split view](https://electerm.org/blogs/split-view-layout/)
 - [Terminal + SFTP Split View in Electerm: One Click, Both Panes Together](https://electerm.org/blogs/terminal-sftp-split-view/)
 - [Drag File to Terminal in Electerm: Upload with trz/rz or Just Paste the Path](https://electerm.org/blogs/drag-file-to-terminal/)

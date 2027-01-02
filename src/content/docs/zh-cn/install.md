@@ -32,6 +32,8 @@ sudo dnf install electerm
 
 ## 选择适合系统的构建并更新
 
+在 Linux ARM64 上可以运行 `getconf PAGESIZE` 查看内存页大小。如果结果是 `65536`（64 KiB），请选择基于 Electron 44 或更高版本构建的 Electerm v8.0.6 或更新版本。
+
 在 Linux 用 `uname -m` 检查架构，使用 `ldd --version` 检查 glibc，然后与发行文件匹配。旧发行版和使用不同 ABI 的 LoongArch 系统尤其需要核对。Windows 7 和旧 macOS 有单独标记的兼容包时请选择对应版本。官方下载页也提供 Android、HarmonyOS 和 iOS 入口。
 
 从包管理器或商店安装的版本，通过原渠道更新。独立安装可使用应用内更新提示或重新安装新版。跨主版本迁移前先导出备份。GitHub 访问不畅时，可查阅 AtomGit 镜像的发行说明。
