@@ -24,9 +24,23 @@ title: "自定义配色、背景和快捷键"
 
 将样式粘贴到**设置 → 通用 → 自定义 CSS**，分别检查亮色与暗色主题。保留原有内容便于恢复。如需可复用的外观扩展，例如 大肥鱼终端水印，可在[小组件](/zh-cn/extensions/)中安装并配置。
 
-## Wiki 参考
+要将背景图拉伸至整个终端，粘贴以下规则并调整窗格大小。图片会填满窗格，宽高比可能发生变化。
 
-- [自定义 CSS 示例](https://github.com/electerm/electerm/wiki/Custom-CSS-examples)
+```css
+#container .session-batch-active .xterm-screen::before {
+  background-size: 100% 100% !important;
+}
+```
+
+要隐藏固定的建议区域并保留终端配色，可单独试用下面的规则。
+
+```css
+.terminal-suggestions-sticky {
+  display: none !important;
+}
+```
+
+删除对应规则即可恢复。也可以在**小组件**中导入 `electerm/electerm-widget-terminal-bg-stretch` 或 `electerm/electerm-widget-hide-ai-suggestions`，通过开关管理。请避免在两处重复应用同一项修改。
 
 ## 博客文章
 

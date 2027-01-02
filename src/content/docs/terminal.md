@@ -42,16 +42,38 @@ For an SSH transport that drops when idle, configure the SSH keepalive interval.
 
 Right-click in the terminal and choose **Save terminal log to file** to include the current buffer and subsequent output. To capture just the next part of a session, choose **Record**, select a log file, reproduce the behavior and choose **Stop recording**. Inspect the saved text before sharing it. The terminal’s info panel includes the log location and timestamp setting.
 
+## Disable wrapping
+
+Open **⋮ → Disable wrap** in the session toolbar. The change applies to new output. With wrapping off, text that reaches the right edge can overwrite the last character in the row. An explicit newline still starts a new row. To read the rest of a wide table, widen the pane or clear **Disable wrap** and print the table again.
+
+## Command suggestions
+
+Turn on **⋮ → Show command suggestions** and start typing. Matches come from command history, batch input and quick commands. Click a match to fill the command line, review it, then press Enter to run it. Esc closes the list. If the list covers a device prompt, turn it off in that tab. The reset arrow restores the **Settings → Terminal** preference.
+
+## Highlight keywords with regular expressions
+
+In **Settings → Terminal**, add a keyword highlight rule and choose a color. Enter the pattern without surrounding slashes. Check that keyword highlighting is enabled in this session.
+
+| Pattern | Matches |
+| --- | --- |
+| `WARN\|ERROR\|FAIL` | Any of these three words, even inside a longer string |
+| `\b(?:[0-9]{1,3}\.){3}[0-9]{1,3}\b` | IPv4-shaped text such as 192.0.2.15, without validating the range of each number |
+
+Print `echo WARN 192.0.2.15` in the shell to check both rules.
+
+## Backspace sequence
+
+Under **⋮ → Terminal backspace sequence**, choose **DEL** (`0x7F`, also written `^?`) or **BS** (`0x08`, `^H`). If Ctrl+H erases a character on this device, try BS. Shift+Backspace sends the other byte for a single keypress. Reset the selection to follow the global setting again.
+
+## Shift and Enter
+
+Under **⋮ → Shift+Enter**, choose LF (`0x0A`), CR (`0x0D`) or CRLF (`0x0D 0x0A`). If a device still receives a different sequence, inspect **TX line ending** in the serial or Telnet bookmark. CR passes the selection through. LF or CRLF can convert outgoing line endings.
+
 ## Wiki reference
 
-- [Backspace sequences](https://github.com/electerm/electerm/wiki/Terminal-Backspace-sequence)
-- [Shift+Enter and line endings](https://github.com/electerm/electerm/wiki/Terminal-Shift-Enter-sequence)
-- [Show command suggestions](https://github.com/electerm/electerm/wiki/Terminal-command-suggestions)
-- [Terminal line wrapping](https://github.com/electerm/electerm/wiki/Disable-terminal-wrapping)
 - [Mouse selection in terminal applications](https://github.com/electerm/electerm/wiki/Mouse-events-require-alt)
 - [Connect to a server using a legacy character encoding](https://github.com/electerm/electerm/wiki/Connecting-to-Servers-with-Special-Character-Encoding)
 - [Terminal image protocols](https://github.com/electerm/electerm/wiki/Terminal-image-support)
-- [Keyword highlighting patterns](https://github.com/electerm/electerm/wiki/Terminal-keywords-highlight-regular-expression-exmaples)
 - [SSH keepalive controls](https://github.com/electerm/electerm/wiki/Keep-SSH-Session-Alive)
 
 ## Blog walkthroughs

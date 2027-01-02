@@ -59,7 +59,7 @@ gtag('config', 'G-LCY5SM7M8J');`
         {
           label: 'Sync, recovery and project',
           translations: { 'zh-CN': '同步、恢复与项目' },
-          items: ['sync', 'recovery', 'troubleshooting', 'reference', 'sponsors']
+          items: ['sync', 'recovery', 'troubleshooting', 'privacy', 'reference', 'sponsors']
         }
       ],
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/electerm/electerm' }],

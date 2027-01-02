@@ -6,7 +6,12 @@ title: "Open an RDP, VNC, SPICE or web session"
 
 Create an **RDP** bookmark, enter the PC’s hostname and RDP port (usually 3389), then supply the login details. Set network level authentication to match the server. Save and open the bookmark. On Windows you can switch on **Open with the local RDP client** in the bookmark’s Auth tab to launch Remote Desktop Connection in its own window. This is useful when a server requires a feature available in the Windows client.
 
-In the built-in session, use the **upload** button to select local files. When the icon flashes, paste in the destination folder on the remote desktop. To bring a file back, copy it on the remote desktop, wait for the **download** button to flash, click it and choose a local save location. This uses the RDP clipboard channel and requires server-side clipboard redirection.
+## Transfer files through the RDP clipboard
+
+In the built-in RDP tab, open **File transfers** in the toolbar. The server must allow clipboard redirection. Select individual files or archive a folder first.
+
+- **Local → Remote.** Click **Choose file**, or drop or paste files into the panel. Once the files are ready, open the destination folder on the remote desktop. Click **Paste** in the panel to send Ctrl+V to the active remote window.
+- **Remote → Local.** Copy files on the remote desktop. Check the names under **Remote → Local**, click **Download to folder** and choose a local folder. If several files appear, use the download button beside a file to save just that one.
 
 ## Choose VNC or SPICE
 
@@ -14,10 +19,14 @@ In the built-in session, use the **upload** button to select local files. When t
 - **SPICE** opens a virtual machine’s graphical console. Import the console’s `.vv` file or fill in its host and port. For a TLS console, enter the CA certificate and certificate subject supplied by the virtualization platform. Refresh an expired console ticket at that platform.
 - **Web** bookmarks open an HTTP or HTTPS page in a tab. Enter the full URL and save it alongside the related host. The bookmark can hide the address bar when used as a dedicated dashboard.
 
+## RDP compatibility
+
+The built-in client works with modern Windows hosts such as Windows 11 and Windows Server 2016. Older hosts including Windows Server 2008 and 2012, third-party servers and nonstandard configurations may reject the connection or lack features.
+
+First verify the host, port and Network Level Authentication setting. On Windows, try **Open with the local RDP client** on the bookmark’s **Auth** tab. If that works, report the server version and the built-in client’s error. A successful connection with a failed file transfer is a separate issue. Check clipboard redirection on the server.
+
 ## Wiki reference
 
-- [Transfer files through the RDP clipboard](https://github.com/electerm/electerm/wiki/RDP-File-Transfer)
-- [RDP server compatibility notes](https://github.com/electerm/electerm/wiki/RDP-Limitation)
 - [Known VNC compatibility issues](https://github.com/electerm/electerm/wiki/VNC%E2%80%90session%E2%80%90known%E2%80%90issues)
 
 ## Blog walkthroughs

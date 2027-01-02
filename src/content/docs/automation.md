@@ -33,11 +33,28 @@ Open the footer’s **ƒx → This session** tab for a temporary rule. Choose te
 
 ## Run a repeatable batch operation
 
-The batch-operation tool takes an ordered JSON list of steps. A connection step has its connection fields inside `params`; command, upload and download steps carry their own fields at the top level. Follow the wiki’s format, start with a single test host and an innocuous command, then inspect each step’s result. A delay lets the host catch up; a failed login must be fixed before file transfers can succeed. Use a quick command when the task only needs steps inside the current terminal.
+Open **Batch Operation** in the sidebar. Paste an ordered JSON array into the editor. Replace the host and user with a test account whose key is loaded in your SSH agent. Run the workflow and check the host name in the new terminal.
 
-## Wiki reference
+```json
+[
+  {
+    "name": "Connect",
+    "action": "connect",
+    "params": { "host": "server.example.com", "port": 22, "username": "alex", "useSshAgent": true }
+  },
+  { "name": "Check host", "action": "command", "command": "hostname", "prevDelay": 500 }
+]
+```
 
-- [Batch operations and JSON step formats](https://github.com/electerm/electerm/wiki/batch-operation)
+Each step has a display `name` and an `action`. Only `connect` nests its options under `params`. It opens an SSH tab. Use `privateKeyPath` for a key file or `profile` for a saved profile ID. Leave SFTP enabled for transfers.
+
+| Action | Fields beside `name` and `action` |
+| --- | --- |
+| `command` | `command` contains the line sent to the terminal |
+| `sftp_upload` | `localPath` is the source file and `remotePath` is the destination |
+| `sftp_download` | `remotePath` is the source file and `localPath` is the destination |
+
+Use absolute file paths. Optional `prevDelay` and `afterDelay` pause for milliseconds before or after a step. A delay cannot confirm that a command succeeded. Review each result in the log. Save the array as `workflow.json` and run `electerm -bo ./workflow.json` to repeat it from your shell.
 
 ## Blog walkthroughs
 

@@ -27,13 +27,31 @@ Start an X server on your workstation, enable **Advanced → x11** in the SSH bo
 
 Quick Connect addresses and deep links cannot turn on X11 forwarding. If you opened a link, review the host and enable forwarding yourself in its saved bookmark before reconnecting.
 
+### Check the local display
+
+Start the local X server before opening the SSH session. On macOS install XQuartz, log out and back in, then start XQuartz. On Windows start VcXsrv or Xming and check that the display number matches the local server. On Linux check that Xorg or XWayland is running.
+
+If the warning mentions a missing cookie, check `echo "$DISPLAY"` and `xauth list "$DISPLAY"` in a local Unix shell. Keep the cookie private. Make sure the app can find `xauth` on PATH (XQuartz installs it under `/opt/X11/bin`). Restart Electerm in the display session and reconnect. If the remote shell still has an empty `DISPLAY`, ask the administrator to check `X11Forwarding` and the remote installation of `xauth`.
+
+## Proxy URL formats
+
+Enter a complete URL in the global proxy setting or the bookmark’s proxy field. Use the proxy server’s actual port. For a proxy that requires authentication, replace the sample user and password and percent-encode reserved characters in each value.
+
+| Proxy | Example |
+| --- | --- |
+| HTTP | `http://proxy.example.com:3128` |
+| HTTPS | `https://proxy.example.com:3129` |
+| SOCKS5 | `socks://127.0.0.1:1080` or `socks5://user:password@proxy.example.com:1080` |
+| SOCKS5h | `socks5h://proxy.example.com:1080` |
+| SOCKS4 or SOCKS4a | `socks4://proxy.example.com:1080` or `socks4a://proxy.example.com:1080` |
+
+For a literal IPv6 address use brackets, for example `socks5://[::1]:1080`. A **Proxy command** field runs a local program and takes a command line instead of a URL.
+
 ## Wiki reference
 
 - [Jump host order since 1.50.65](https://github.com/electerm/electerm/wiki/Connection-Hopping-Behavior-Change-in-electerm-since-v1.50.65)
 - [SSH tunnel modes and fields](https://github.com/electerm/electerm/wiki/How-to-use-ssh-tunnel)
-- [Supported proxy URL formats](https://github.com/electerm/electerm/wiki/proxy-format)
 - [Proxy commands and NetBird](https://github.com/electerm/electerm/wiki/SSH-Proxy-Command-and-NetBird-Support)
-- [X11 requirements by operating system](https://github.com/electerm/electerm/wiki/Use-X11)
 
 ## Blog walkthroughs
 

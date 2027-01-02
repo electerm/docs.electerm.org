@@ -18,7 +18,7 @@ title: "备份书签并在设备间同步"
 | WebDAV | WebDAV 端点、账号和密码或应用密码；Nextcloud 使用该用户的 DAV 文件端点。 |
 | 自建服务 | 兼容的 Electerm 同步服务、API URL、相同的 JWT 密钥和用户 ID。 |
 | Electerm Cloud | 服务签发的同步令牌。 |
-| Gitee | 令牌及 gist ID。新配置请先阅读项目对 Gitee 同步可用性的说明。 |
+| Gitee | 令牌及 gist ID。请先阅读 [Gitee 同步风险](#gitee-同步风险)。 |
 
 可选的同步加密密码保护书签和配置文件。单独保存密码，在接收端填写同一个值。快速命令等其他数据类别中仍可能包含明文。
 
@@ -32,14 +32,35 @@ title: "备份书签并在设备间同步"
 | 同步数据过大 | Electerm 已停止上传。先导出备份，取消勾选可留在本机的数据类别，再重试。在其他设备下载前，先确认最近一次同步成功的时间。 |
 | 同步成功，但存储用量接近上限（仅限 Electerm Cloud） | 查看 Electerm Cloud 报告的存储用量。该用量按压缩和加密后的大小计算。下次上传可减少所选的数据类别。 |
 
-## Wiki 参考
+## GitHub 令牌和 gist
 
-- [自动同步间隔和方向](https://github.com/electerm/electerm/wiki/Auto-data-Sync)
-- [WebDAV 同步配置](https://github.com/electerm/electerm/wiki/WebDAV-sync)
-- [自建同步服务接口](https://github.com/electerm/electerm/wiki/Custom-sync-server)
-- [创建可访问 gist 的令牌](https://github.com/electerm/electerm/wiki/Create-personal-access-token)
-- [创建秘密 gist](https://github.com/electerm/electerm/wiki/Create-secret-gist)
-- [Gitee 同步可用性说明](https://github.com/electerm/electerm/wiki/gitee-data-sync-warning)
+创建仅勾选 **gist** 权限的[个人访问令牌](https://github.com/settings/tokens/new)，显示时立即复制。用占位文件创建[秘密 gist](https://gist.github.com/)。网址中用户名后面的最后一段是 gist ID。在 GitHub 标签中填写这两项，保存并上传。请妥善保管令牌和秘密 gist 的网址。
+
+## Gitee 同步风险
+
+Gitee 可能只同步部分数据。切换服务前，先在数据最完整的设备上导出备份。新配置建议使用 GitHub、WebDAV、Electerm Cloud 或自建服务。如果预览缺少内容，请停止下载。
+
+### Gitee 访问令牌
+
+如果需要沿用 Gitee，请打开**设置 → [私人令牌](https://gitee.com/profile/personal_access_tokens)**，生成新令牌。勾选代码片段所需的 **gists**，不要勾选无关的可选权限。将令牌复制到 Electerm 的 Gitee 标签，填写私有代码片段网址中的 ID，保存并对照备份检查预览。如果无法访问代码片段，请换用其他服务。
+
+## 自建同步服务器
+
+填写服务端配置的完整 HTTPS **API 地址**、**JWT 密钥**和**用户 ID**。共享同一份数据的设备使用相同的配置。可参考 [Cloudflare 示例](https://github.com/electerm/electerm-sync-server-cloudflare)和 [Python 示例](https://github.com/electerm/electerm-sync-server-python)。
+
+客户端发送 Bearer 令牌。服务端必须用配置的密钥验证 JWT，再用已验证的 `id` 字段选择用户数据。签名密钥仅提供给受信任的设备。
+
+| 请求方法 | 预期结果 |
+| --- | --- |
+| POST | 验证用户后返回 `ok` |
+| PUT | 为该用户保存 JSON 请求体 |
+| GET | 返回该用户已保存的 JSON |
+
+测试配置并从一台设备上传。在第二台设备上先预览再下载。若预览为空，请核对两端的地址和用户 ID。
+
+## WebDAV 同步
+
+填写服务器地址、用户名和密码或应用专用密码。Nextcloud 示例为 `https://files.example.com/remote.php/dav/files/alex/`，请替换账号名。坚果云使用 `https://dav.jianguoyun.com/dav/`。确认账号能在 `electerm` 目录中创建和更新文件。保存并上传一次，检查远端状态后再启用自动下载。
 
 ## 博客文章
 

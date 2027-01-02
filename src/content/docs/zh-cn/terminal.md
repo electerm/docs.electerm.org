@@ -42,16 +42,38 @@ title: "阅读输出并调整终端输入"
 
 右键点击终端，选择**保存终端日志到文件**，可包含当前缓冲区及后续输出。只需记录接下来的一段时，选择**录制**，指定日志文件，复现操作后选择**停止录制**。分享前先检查文件内容。终端信息面板中可以查看日志位置和时间戳设置。
 
+## 禁用换行
+
+在会话工具栏打开 **⋮ → 禁用换行**，设置对之后输出的字符生效。关闭自动换行后，超过右边界的字符会覆盖最后一列，程序显式输出的换行符仍然有效。要看宽表格的后几列，请拉宽窗格或取消勾选，然后重新输出表格。
+
+## 命令建议
+
+打开 **⋮ → 显示命令建议**，开始输入命令。候选项来自命令历史、批量输入和快速命令。点击候选项填入命令行，检查后按 Enter 执行。按 Esc 收起列表。如果列表挡住了设备提示符，可只在当前标签关闭建议。点击重置箭头即可重新跟随**设置 → 终端**的全局选项。
+
+## 用正则表达式高亮关键词
+
+在**设置 → 终端**中添加关键词高亮规则并选择颜色。直接输入表达式，无需在两端加斜杠。确认当前会话已启用关键词高亮。
+
+| 表达式 | 匹配内容 |
+| --- | --- |
+| `WARN\|ERROR\|FAIL` | 三个单词中的任意一个，包括较长字符串中的匹配项 |
+| `\b(?:[0-9]{1,3}\.){3}[0-9]{1,3}\b` | 形如 192.0.2.15 的 IPv4 地址，不检查每段数值范围 |
+
+在终端执行 `echo WARN 192.0.2.15` 即可检查两条规则。
+
+## 退格键序列
+
+在 **⋮ → 终端退格键序列** 中选择 **DEL**（`0x7F`，也写作 `^?`）或 **BS**（`0x08`，`^H`）。如果 Ctrl+H 能删除字符，可以试试 BS。按 Shift+Backspace 可临时发送另一个字节。重置后重新跟随全局设置。
+
+## Shift 与 Enter
+
+在 **⋮ → Shift+Enter** 中选择 LF（`0x0A`）、CR（`0x0D`）或 CRLF（`0x0D 0x0A`）。如果设备收到的序列仍然不同，请检查串口或 Telnet 书签的 **TX 行尾**。选 CR 时原样发送，选 LF 或 CRLF 时可能会转换发出的行尾。
+
 ## Wiki 参考
 
-- [退格键序列](https://github.com/electerm/electerm/wiki/Terminal-Backspace-sequence)
-- [Shift+Enter 与行尾](https://github.com/electerm/electerm/wiki/Terminal-Shift-Enter-sequence)
-- [显示命令建议](https://github.com/electerm/electerm/wiki/Terminal-command-suggestions)
-- [终端自动换行](https://github.com/electerm/electerm/wiki/Disable-terminal-wrapping)
 - [终端程序中的鼠标选择](https://github.com/electerm/electerm/wiki/Mouse-events-require-alt)
 - [连接使用特殊字符编码的服务器](https://github.com/electerm/electerm/wiki/Connecting-to-Servers-with-Special-Character-Encoding)
 - [终端图像协议](https://github.com/electerm/electerm/wiki/Terminal-image-support)
-- [关键词高亮表达式](https://github.com/electerm/electerm/wiki/Terminal-keywords-highlight-regular-expression-exmaples)
 - [SSH 保活设置](https://github.com/electerm/electerm/wiki/Keep-SSH-Session-Alive)
 
 ## 博客文章

@@ -49,6 +49,19 @@ title: "传输、比较和编辑文件"
 
 可观看[终端与 SFTP 分栏演示](https://electerm.org/videos/electerm-terminal-and-sftp-split-view/)，对照同一标签中两个面板的操作。
 
+## FTP 被动模式
+
+这两个开关适用于 IPv4 直连，代理传输另行协商。如果能登录却无法列出目录或传输文件，请编辑 **FTP** 书签，在**安全连接**下方根据故障选择开关。
+
+| 现象 | 忽略 PASV IP | 跳过 EPSV（IPv4） |
+| --- | --- | --- |
+| 列目录和传输都正常 | 关 | 关 |
+| PASV 返回其他主机地址，常见为 127.0.0.1 | 开 | 关 |
+| EPSV 超时或被拒绝，PASV 正常 | 关 | 开 |
+| 两种情况同时出现 | 开 | 开 |
+
+**忽略 PASV IP** 会沿用控制连接的主机地址，只采用 PASV 返回的端口。**跳过 EPSV** 会在 IPv4 下直接尝试 PASV。保存并重新连接，打开目录并传输一个小文件。如果仍然失败，检查服务器被动端口范围和防火墙。
+
 ## Wiki 参考
 
 - [终端如何报告当前工作目录](https://github.com/electerm/electerm/wiki/How-Electerm-Gets-the-Current-Working-Directory-%28pwd%29-in-Terminal-When-%22SFTP-Follow-Terminal-Path%22-Is-Enabled)

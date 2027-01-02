@@ -24,9 +24,23 @@ The desktop interface initially follows the operating system language when suppo
 
 Paste a rule into **Settings → General → Custom CSS** and check both themes. Keep a copy of the original value so you can revert the change. For a reusable visual extension such as Fatfish Terminal Watermark, install and configure it in [Widgets](/extensions/).
 
-## Wiki reference
+To stretch a background image across the terminal, paste this rule and resize the pane. The image fills the pane even when the aspect ratio changes.
 
-- [Custom CSS examples](https://github.com/electerm/electerm/wiki/Custom-CSS-examples)
+```css
+#container .session-batch-active .xterm-screen::before {
+  background-size: 100% 100% !important;
+}
+```
+
+To hide the sticky suggestion area without changing the terminal colors, try this rule separately.
+
+```css
+.terminal-suggestions-sticky {
+  display: none !important;
+}
+```
+
+Remove the rule to undo it. For a switch you can turn off under **Widgets**, import `electerm/electerm-widget-terminal-bg-stretch` or `electerm/electerm-widget-hide-ai-suggestions` instead. Avoid applying the same change in both places.
 
 ## Blog walkthroughs
 

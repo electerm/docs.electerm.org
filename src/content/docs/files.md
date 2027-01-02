@@ -49,6 +49,19 @@ In **Settings → Terminal**, choose a **sz / tsz download folder** to receive f
 
 Watch the [terminal and SFTP split-view demonstration](https://electerm.org/videos/electerm-terminal-and-sftp-split-view/) to see the two panes in the same tab.
 
+## FTP passive mode
+
+If login works but listing a folder or transferring a file fails, edit the **FTP** bookmark. These switches apply to direct IPv4 connections. Proxied transfers use a separate negotiation path. Look below **Secure** and change only the switches that match the failure.
+
+| Symptom | Ignore PASV IP | Skip EPSV (IPv4) |
+| --- | --- | --- |
+| Both operations work | Off | Off |
+| PASV returns a different host, often 127.0.0.1 | On | Off |
+| EPSV times out or is refused, and PASV works | Off | On |
+| Both failures occur | On | On |
+
+**Ignore PASV IP** keeps the control connection’s host and uses the port from PASV. **Skip EPSV** tries PASV directly on IPv4. Save and reconnect, open a directory, then transfer a small file. If neither switch helps, check the server’s passive port range and firewall.
+
 ## Wiki reference
 
 - [How the terminal reports its working directory](https://github.com/electerm/electerm/wiki/How-Electerm-Gets-the-Current-Working-Directory-%28pwd%29-in-Terminal-When-%22SFTP-Follow-Terminal-Path%22-Is-Enabled)

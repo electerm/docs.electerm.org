@@ -27,13 +27,31 @@ IPv6 主机和端口分栏填写时，地址直接写 `::1`。启动失败时检
 
 快速连接地址和深度链接都不能开启 X11 转发。如果是通过链接打开的会话，请核对主机，在已保存的书签中手动开启转发后重新连接。
 
+### 检查本地显示服务
+
+先启动本地 X 服务器，再建立 SSH 会话。macOS 安装 XQuartz 后，退出系统并重新登录，再启动 XQuartz。Windows 启动 VcXsrv 或 Xming，确认显示编号与本地服务一致。Linux 检查 Xorg 或 XWayland 是否运行。
+
+若提示缺少认证 cookie，在本地 Unix 终端执行 `echo "$DISPLAY"` 和 `xauth list "$DISPLAY"`。请勿公开 cookie。确认应用能在 PATH 中找到 `xauth`（XQuartz 的安装目录为 `/opt/X11/bin`）。在图形会话内重启 Electerm 并重新连接。如果远端的 `DISPLAY` 仍然为空，请管理员检查 `X11Forwarding` 以及远端是否安装了 `xauth`。
+
+## 代理地址格式
+
+在全局代理设置或书签的代理栏输入完整 URL。端口请按实际服务填写。如果需要认证，请替换示例用户名和密码，并分别对其中的保留字符进行百分号编码。
+
+| 代理 | 示例 |
+| --- | --- |
+| HTTP | `http://proxy.example.com:3128` |
+| HTTPS | `https://proxy.example.com:3129` |
+| SOCKS5 | `socks://127.0.0.1:1080` 或 `socks5://user:password@proxy.example.com:1080` |
+| SOCKS5h | `socks5h://proxy.example.com:1080` |
+| SOCKS4 或 SOCKS4a | `socks4://proxy.example.com:1080` 或 `socks4a://proxy.example.com:1080` |
+
+IPv6 地址要加方括号，例如 `socks5://[::1]:1080`。**代理命令**用于运行本地程序，该字段需要填写命令行。
+
 ## Wiki 参考
 
 - [1.50.65 起的跳板顺序](https://github.com/electerm/electerm/wiki/Connection-Hopping-Behavior-Change-in-electerm-since-v1.50.65)
 - [SSH 隧道模式与字段](https://github.com/electerm/electerm/wiki/How-to-use-ssh-tunnel)
-- [支持的代理 URL 格式](https://github.com/electerm/electerm/wiki/proxy-format)
 - [代理命令和 NetBird](https://github.com/electerm/electerm/wiki/SSH-Proxy-Command-and-NetBird-Support)
-- [各操作系统的 X11 要求](https://github.com/electerm/electerm/wiki/Use-X11)
 
 ## 博客文章
 

@@ -33,11 +33,28 @@ title: "批量输入和按输出触发操作"
 
 ## 重复执行一组批量操作
 
-批量操作工具读取按顺序排列的 JSON 步骤。连接参数放在连接步骤的 `params` 中；命令、上传和下载步骤直接使用各自的顶层字段。按 wiki 格式先用一台测试主机和无副作用的命令运行，逐项检查结果。延时可用于等待远端处理；如果登录失败，应先修复连接再检查传输步骤。只需在当前终端内顺序执行时，可以直接用快速命令。
+打开侧栏的**批量操作**，将有序的 JSON 数组粘贴到编辑器。替换主机和用户名，使用已将密钥加载到 SSH 代理的测试账号。执行后在新终端核对主机名。
 
-## Wiki 参考
+```json
+[
+  {
+    "name": "连接",
+    "action": "connect",
+    "params": { "host": "server.example.com", "port": 22, "username": "alex", "useSshAgent": true }
+  },
+  { "name": "核对主机", "action": "command", "command": "hostname", "prevDelay": 500 }
+]
+```
 
-- [批量操作和 JSON 步骤格式](https://github.com/electerm/electerm/wiki/batch-operation)
+每步包含显示名称 `name` 和动作 `action`。只有打开 SSH 标签的 `connect` 将选项放在 `params` 内。可以用 `privateKeyPath` 指定私钥文件，或用 `profile` 指定已有配置的 ID。传输文件需要开启 SFTP。
+
+| 动作 | 与 `name` 和 `action` 同级的字段 |
+| --- | --- |
+| `command` | `command` 是发送给终端的命令行 |
+| `sftp_upload` | 从本地源文件 `localPath` 上传到 `remotePath` |
+| `sftp_download` | 从远程源文件 `remotePath` 下载到 `localPath` |
+
+文件使用绝对路径。可选的 `prevDelay` 和 `afterDelay` 分别在步骤前后等待指定的毫秒数。延时无法确认命令是否成功，请检查日志中的每步结果。将数组保存为 `workflow.json` 后，可在系统终端执行 `electerm -bo ./workflow.json` 重复运行。
 
 ## 博客文章
 
